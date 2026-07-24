@@ -12,6 +12,9 @@
 #      `@agent-<name>`; internal routing/handoff references should use bare
 #      names that match `name:` frontmatter, not `@`-prefixed text).
 #   6. No deprecated `TodoWrite` tool (replaced by TaskCreate/TaskGet/TaskList/TaskUpdate).
+#   7. The prompt-level forbidden-commands guardrail section is present
+#      (heading + all 10 forbidden patterns, mirroring the OpenCode deny
+#      list in tests/check_agents.sh).
 set -euo pipefail
 IFS=$'\n\t'
 
@@ -39,6 +42,23 @@ fail() { echo "[FAIL] $1"; errors=$((errors + 1)); }
 # decorators (@patch), or version pins (actions/checkout@v4) that appear in
 # ported code samples.
 AGENT_NAMES="$(for f in "$AGENTS_DIR"/*.md; do basename "$f" .md; done | paste -sd '|' -)"
+
+# Forbidden-command patterns that must appear in every agent's
+# "Security: Forbidden Commands" section (mirrors the OpenCode deny list
+# in tests/check_agents.sh; Claude Code frontmatter cannot express
+# per-command shell denies, so the guardrail is prompt-level prose).
+FORBIDDEN_PATTERNS=(
+  '`rm -rf /*`'
+  '`sudo *`'
+  '`eval *`'
+  '`mkfs*`'
+  '`dd if=*`'
+  '`chmod -R 777 *`'
+  '`curl * | sh`'
+  '`curl * | bash`'
+  '`wget * | sh`'
+  '`wget * | bash`'
+)
 
 for f in "$AGENTS_DIR"/*.md; do
   name="$(basename "$f" .md)"
@@ -90,6 +110,16 @@ for f in "$AGENTS_DIR"/*.md; do
   if grep -qE '^tools:.*TodoWrite' "$f"; then
     fail "$file: deprecated 'TodoWrite' tool in tools: — use TaskCreate, TaskGet, TaskList, TaskUpdate"
   fi
+
+  # 7. Forbidden-commands guardrail section (heading + all 10 patterns)
+  if ! grep -qE '^##+ .*Forbidden Commands' "$f"; then
+    fail "$file: missing 'Security: Forbidden Commands' section heading"
+  fi
+  for pattern in "${FORBIDDEN_PATTERNS[@]}"; do
+    if ! grep -qF -- "$pattern" "$f"; then
+      fail "$file: missing forbidden-command pattern: $pattern"
+    fi
+  done
 done
 
 if [ "$errors" -gt 0 ]; then

@@ -1171,7 +1171,7 @@
           <div class="divider" style="margin: 0 auto"></div>
 
           <div class="grid-3" style="width: 100%">
-            <div class="pill"><span class="dot dot-green"></span> 20+ Specialized Agents</div>
+            <div class="pill"><span class="dot dot-green"></span> 21 Specialized Agents</div>
             <div class="pill"><span class="dot dot-purple"></span> Full Pipeline Automation</div>
             <div class="pill"><span class="dot dot-amber"></span> Learns Over Time</div>
           </div>
@@ -1222,7 +1222,7 @@
           <div class="row-center" style="gap: 12px; flex-wrap: wrap">
             <div class="badge badge-purple">Mode: Primary Orchestrator</div>
             <div class="badge badge-green">Temperature: 0.2</div>
-            <div class="badge badge-amber">20+ Subagents + Kai</div>
+            <div class="badge badge-amber">21 Subagents + Kai</div>
           </div>
         </div>
       </div>
@@ -1234,7 +1234,7 @@
         <div class="max-1100 gap-20 stagger">
           <div class="center">
             <div class="eyebrow">The Crew</div>
-            <h2>20+ Specialized <span class="gradient-text">Subagents</span></h2>
+            <h2>21 Specialized <span class="gradient-text">Subagents</span></h2>
             <p style="margin-top: 8px; max-width: 560px; margin-inline: auto">
               Kai commands an entire engineering organization. Every agent is a specialist. No generalists. No
               passengers.
@@ -2122,7 +2122,7 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
 
           <div class="grid-4" style="width: 100%">
             <div class="stat-box">
-              <div class="stat-num">20</div>
+              <div class="stat-num">21</div>
               <div class="stat-label">Specialized Agents</div>
             </div>
             <div class="stat-box">
@@ -2174,7 +2174,10 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
           <div class="center">
             <div class="eyebrow">Get Started</div>
             <h2>How to <span class="gradient-text">Install Kai</span></h2>
-            <p style="margin-top: 8px">One command. Works with <strong>OpenCode</strong>. That's it.</p>
+            <p style="margin-top: 8px">
+              One command. Works with <strong>OpenCode</strong>, <strong>Gemini CLI</strong>, and
+              <strong>Claude Code</strong>. That's it.
+            </p>
           </div>
 
           <div class="terminal" style="max-width: 780px; margin: 0 auto">
@@ -2196,7 +2199,27 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
 <span class="t-out">[INFO] Updating opencode.json → setting default agent to 'kai'</span>
 <span class="t-success">✅ Kai agents installed to: ~/.config/opencode/agents</span>
 <span class="t-success">✅ Default agent set to 'kai' in: ~/.config/opencode/opencode.json</span>
-<span class="t-prompt">$</span> <span class="t-cmd"># Done. Open OpenCode and start talking.<span class="blink">_</span></span></div>
+<span class="t-prompt">$</span> <span class="t-cmd"># Done. Open your agent CLI and start talking.<span class="blink">_</span></span></div>
+          </div>
+
+          <div style="max-width: 780px; margin: 0 auto; width: 100%; text-align: left">
+            <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 8px">
+              ☝️ Shown above: OpenCode. The other platforms get their own installer:
+            </p>
+            <div class="grid-2" style="width: 100%; gap: 12px">
+              <div class="card gap-8" style="padding: 14px 16px">
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted)">
+                  Gemini CLI
+                </div>
+                <code style="font-size: 0.72rem; word-break: break-all">curl -fsSL https://kai.21no.de/scripts/installer-gemini.sh | bash -s -- latest --yes</code>
+              </div>
+              <div class="card gap-8" style="padding: 14px 16px">
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted)">
+                  Claude Code
+                </div>
+                <code style="font-size: 0.72rem; word-break: break-all">curl -fsSL https://kai.21no.de/scripts/installer-claude.sh | bash -s -- latest --yes</code>
+              </div>
+            </div>
           </div>
 
           <div class="grid-3" style="width: 100%; max-width: 700px; margin: 0 auto">
@@ -2206,7 +2229,10 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
             </div>
             <div class="card center gap-8" style="padding: 16px">
               <div style="font-size: 1.4rem">2️⃣</div>
-              <p style="font-size: 0.78rem"><strong>Open</strong> OpenCode</p>
+              <p style="font-size: 0.78rem">
+                <strong>Open</strong> your agent CLI<br />
+                <span style="color: var(--muted); font-size: 0.72rem">(Claude Code: <code>claude --agent kai</code> or <code>@agent-kai</code>)</span>
+              </p>
             </div>
             <div class="card center gap-8" style="padding: 16px">
               <div style="font-size: 1.4rem">3️⃣</div>
@@ -2250,7 +2276,7 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
 
           <div class="grid-3" style="width: 100%; max-width: 600px; margin: 0 auto">
             <div class="pill" style="justify-content: center"><span class="dot dot-green"></span> Free to use</div>
-            <div class="pill" style="justify-content: center"><span class="dot dot-purple"></span> OpenCode native</div>
+            <div class="pill" style="justify-content: center"><span class="dot dot-purple"></span> OpenCode · Gemini CLI · Claude Code</div>
             <div class="pill" style="justify-content: center"><span class="dot dot-amber"></span> Built by 21no.de</div>
           </div>
 
@@ -2416,7 +2442,7 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
             return `→ Classifying: DevOps request\n→ Routing to @devops\n→ Analyzing project structure...\n→ Generating: Dockerfile (multi-stage, non-root user, healthcheck)\n→ Generating: docker-compose.yml\n→ Generating: .github/workflows/ci.yml (lint → test → build → deploy)\n→ Security: non-root containers, resource limits, secret management\n→ Status: COMPLETE ✓`;
           if (lower.includes("refactor") || lower.includes("debt") || lower.includes("clean"))
             return `→ Classifying: code health scan\n→ Routing to @refactor-advisor\n→ Scanning for complexity hotspots...\n→ Found: 3 P1 items | 7 P2 items | 12 P3 items\n→ Highest risk: UserController (cyclomatic: 31, 0 tests)\n→ Dead code: ~420 LOC in legacy handlers\n→ Tech debt register written to .kai/tech-debt/register.md\n→ Estimated remediation: ~18 hours`;
-          return `→ Classifying: "${q}"\n→ Analyzing request complexity...\n→ Routing to appropriate specialist agent...\n→ Running pre-flight checks from .kai/memory.yaml...\n→ Loading project conventions...\n→ Initiating task...\n\n(This is a slide demo — in real OpenCode, I'd actually do the work.)`;
+          return `→ Classifying: "${q}"\n→ Analyzing request complexity...\n→ Routing to appropriate specialist agent...\n→ Running pre-flight checks from .kai/memory.yaml...\n→ Loading project conventions...\n→ Initiating task...\n\n(This is a slide demo — in a real session, I'd actually do the work.)`;
         },
       };
 

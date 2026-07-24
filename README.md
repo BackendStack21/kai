@@ -204,6 +204,8 @@ claude --agent kai
 
 Once summoned, it works exactly the same way — address requests naturally, Kai classifies and routes to the right subagent.
 
+> **Note:** Nested subagent spawning (Kai → engineering-team → specialists) requires `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` set to `"2"` in `~/.claude/settings.json` — see [`claude/README.md`](claude/README.md) for details.
+
 ### Response Times
 
 | Request Type                         | Estimated Time |
@@ -480,7 +482,7 @@ Both formats are acceptable. The distinction exists because pipeline agents prod
 
 ### Dangerous Command Deny List
 
-All agents enforce a deny list for destructive bash commands. These commands are NEVER executed regardless of context:
+All agents enforce a deny list for destructive bash commands. These commands are NEVER executed regardless of context. Enforcement is per platform: on **OpenCode** it is a hard deny via each agent's `permission:` config; on **Gemini CLI** and **Claude Code** (whose frontmatter cannot express per-command shell denies) the same list ships as prompt-level guardrails in every agent definition ("Security: Forbidden Commands"), optionally hardened via platform settings — see [`gemini/README.md`](gemini/README.md) and [`claude/README.md`](claude/README.md).
 
 ```yaml
 DENY_LIST:
