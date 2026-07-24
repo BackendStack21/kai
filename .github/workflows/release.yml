@@ -39,12 +39,21 @@ jobs:
           echo "Contents of kai-gemini-${{ steps.version.outputs.tag }}.zip:"
           unzip -l kai-gemini-${{ steps.version.outputs.tag }}.zip
 
+      - name: Create claude zip
+        run: |
+          zip -r kai-claude-${{ steps.version.outputs.tag }}.zip claude
+
+          # Verify zip contents
+          echo "Contents of kai-claude-${{ steps.version.outputs.tag }}.zip:"
+          unzip -l kai-claude-${{ steps.version.outputs.tag }}.zip
+
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
           files: |
             kai-${{ steps.version.outputs.tag }}.zip
             kai-gemini-${{ steps.version.outputs.tag }}.zip
+            kai-claude-${{ steps.version.outputs.tag }}.zip
           generate_release_notes: true
           draft: false
           prerelease: false

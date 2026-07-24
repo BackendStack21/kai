@@ -25,6 +25,8 @@ lint-agents:
 	@bash -lc 'bash tests/check_agents.sh'
 	@echo "Linting Gemini CLI agent definitions..."
 	@bash -lc 'bash tests/check_gemini_agents.sh'
+	@echo "Linting Claude Code agent definitions..."
+	@bash -lc 'bash tests/check_claude_agents.sh'
 
 test-all: test-main
 	@echo ""
