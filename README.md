@@ -4,7 +4,7 @@
 
 ## 1. Overview & Vision
 
-Kai is a **Universal Brain** for AI coding agent ecosystems — a single entry point for intelligent orchestration, portable across [OpenCode](https://opencode.ai) and [Gemini CLI](https://github.com/google-gemini/gemini-cli).
+Kai is a **Universal Brain** for AI coding agent ecosystems — a single entry point for intelligent orchestration, portable across [OpenCode](https://opencode.ai), [Gemini CLI](https://github.com/google-gemini/gemini-cli), and [Claude Code](https://claude.com/claude-code).
 
 In this architecture, Kai is the **sole primary agent** and decision-maker. All other agents act as specialized subagents that execute Kai's directives. Users interact _only_ with Kai. Kai analyzes requests, plans execution, routes to specialists, and ensures quality.
 
@@ -21,7 +21,7 @@ In this architecture, Kai is the **sole primary agent** and decision-maker. All 
 
 ### Prerequisites
 
-- [OpenCode](https://opencode.ai) or [Gemini CLI](https://github.com/google-gemini/gemini-cli) installed and configured
+- [OpenCode](https://opencode.ai), [Gemini CLI](https://github.com/google-gemini/gemini-cli), or [Claude Code](https://claude.com/claude-code) installed and configured
 - A terminal with bash or zsh
 - Git (optional, for cloning)
 
@@ -134,6 +134,52 @@ cp gemini/GEMINI.md ~/.gemini/   # only if you don't already have one
 
 Restart Gemini CLI or run `/memory reload` to load the new context. See [gemini/README.md](gemini/README.md) for architecture details.
 
+#### Claude Code
+
+> **Note:** Unlike OpenCode (where installing sets Kai as the default agent), Kai runs as an explicitly-invoked subagent on Claude Code — install just adds it to your available agents, nothing changes until you summon it with `--agent kai` or `@agent-kai`.
+
+##### Quick Install (Recommended)
+
+Use the installer script to automatically download a specific Kai release and configure Claude Code:
+
+```bash
+# Download and run the installer
+curl -fsSL https://kai.21no.de/scripts/installer-claude.sh | bash -s -- latest --yes
+```
+
+```bash
+# Download and run the installer (replace latest with desired version)
+curl -fsSL https://kai.21no.de/scripts/installer-claude.sh | bash -s -- v1.2.2 --yes
+```
+
+> **Note:** Replace `v1.2.2` with the desired [release version](https://github.com/BackendStack21/kai/releases). The version can be specified with or without the `v` prefix (e.g., `v1.2.2` or `1.0.0`).
+
+**Installer Options:**
+
+```bash
+# See all available options
+curl -fsSL https://kai.21no.de/scripts/installer-claude.sh | bash -s -- --help
+
+# Common options:
+--yes, -y            # Skip confirmation prompts
+--backup             # Create backup before installing
+--verbose            # Show detailed progress
+--dry-run            # Preview changes without installing
+--config-dir PATH    # Use custom Claude Code config directory (default: ~/.claude)
+--output-dir PATH    # Use custom temporary directory
+--repo OWNER/REPO    # Use custom GitHub repository (default: BackendStack21/kai)
+```
+
+##### Manual Installation
+
+Alternatively, copy the `claude/agents/` folder into your Claude Code configuration directory:
+
+```bash
+cp claude/agents/*.md ~/.claude/agents/
+```
+
+Restart Claude Code or start a new session to load the new agents. See [claude/README.md](claude/README.md) for architecture details.
+
 ### How to Use Kai
 
 Simply address your request to Kai naturally. You do not need to know which subagent handles what.
@@ -143,6 +189,20 @@ Simply address your request to Kai naturally. You do not need to know which suba
 - **Simple Fix**: "Fix the typo in the README." -> _Kai routes to `@doc-fixer`_
 - **Research**: "Compare Redis vs. Memcached for session storage." -> _Kai routes to `@research`_
 - **Engineering**: "Add Google OAuth login to the user service." -> _Kai orchestrates the `@engineering-team` pipeline_
+
+### How to Use Kai on Claude Code
+
+Kai also runs natively as a [Claude Code](https://claude.com/claude-code) subagent (see [`claude/README.md`](claude/README.md) for setup).
+
+```bash
+# Session-wide: Claude IS Kai
+claude --agent kai
+
+# Per-task: summon Kai via @-mention, without switching the whole session
+@agent-kai build an auth system
+```
+
+Once summoned, it works exactly the same way — address requests naturally, Kai classifies and routes to the right subagent.
 
 ### Response Times
 
