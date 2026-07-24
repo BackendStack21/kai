@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kai - The Universal Brain for OpenCode</title>
+    <title>Kai - The Universal Brain for AI Coding Agents</title>
     <meta
       name="description"
-      content="Autonomous AI orchestration for OpenCode. Single entry point for intelligent multi-agent pipelines with persistent project memory."
+      content="Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory."
     />
     <meta
       name="keywords"
-      content="AI, orchestration, OpenCode, multi-agent, automation, development, engineering, project memory"
+      content="AI, orchestration, OpenCode, Gemini CLI, Claude Code, multi-agent, automation, development, engineering, project memory"
     />
     <meta name="author" content="21NO.DE" />
     <meta name="robots" content="index, follow" />
@@ -19,23 +19,23 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kai.21no.de/" />
-    <meta property="og:title" content="Kai - The Universal Brain for OpenCode" />
+    <meta property="og:title" content="Kai - The Universal Brain for AI Coding Agents" />
     <meta
       property="og:description"
-      content="Autonomous AI orchestration for OpenCode. Single entry point for intelligent multi-agent pipelines with persistent project memory."
+      content="Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory."
     />
-    <meta property="og:image" content="https://kai.21no.de/assets/og-image.png" />
+    <meta property="og:image" content="https://kai.21no.de/assets/hero-image.png" />
     <meta property="og:site_name" content="Kai" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://kai.21no.de/" />
-    <meta property="twitter:title" content="Kai - The Universal Brain for OpenCode" />
+    <meta property="twitter:title" content="Kai - The Universal Brain for AI Coding Agents" />
     <meta
       property="twitter:description"
-      content="Autonomous AI orchestration for OpenCode. Single entry point for intelligent multi-agent pipelines with persistent project memory."
+      content="Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory."
     />
-    <meta property="twitter:image" content="https://kai.21no.de/assets/og-image.png" />
+    <meta property="twitter:image" content="https://kai.21no.de/assets/hero-image.png" />
     <meta property="twitter:creator" content="@21node" />
 
     <!-- Favicons -->
@@ -66,7 +66,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Kai",
-        "description": "Autonomous AI orchestration for OpenCode. Single entry point for intelligent multi-agent pipelines with persistent project memory.",
+        "description": "Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory.",
         "url": "https://kai.21no.de/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Cross-platform",
@@ -301,10 +301,10 @@
     <header class="hero">
       <div class="container">
         <div class="hero-badge"><span class="dot"></span> Accelerating innovation</div>
-        <h1>The Universal Brain for <span class="accent">OpenCode</span></h1>
+        <h1>The Universal Brain for <span class="accent">AI Coding Agents</span></h1>
         <p>
-          Multi-agent orchestration for OpenCode. A single entry point for intelligent pipelines with persistent project
-          memory — analyze, route, and execute automatically.
+          Multi-agent orchestration for OpenCode, Gemini CLI, and Claude Code. A single entry point for intelligent
+          pipelines with persistent project memory — analyze, route, and execute automatically.
         </p>
         <div class="hero-actions">
           <a href="#install" class="btn btn-primary">Get Started →</a>
@@ -313,7 +313,7 @@
           >
         </div>
         <div class="hero-stats">
-          <div class="stat"><span class="num">20+</span> specialized agents</div>
+          <div class="stat"><span class="num">21</span> specialized agents</div>
           <div class="stat"><span class="num">&lt;10m</span> fast-track tasks</div>
           <div class="stat"><span class="num">MIT</span> open source</div>
         </div>
@@ -348,24 +348,35 @@
         <div class="section-head">
           <div class="section-label">Quick Start</div>
           <h2>Get Running in Seconds</h2>
-          <p class="lead">Install Kai agents into OpenCode with one command. No separate CLI needed.</p>
+          <p class="lead">Install Kai agents into OpenCode, Gemini CLI, or Claude Code with one command. No separate CLI needed.</p>
         </div>
 
         <div class="steps">
           <div class="step">
             <span class="step-num">01 — Install</span>
             <h3>Run the Installer</h3>
-            <p>Downloads the latest Kai release and configures it as your default OpenCode agent.</p>
+            <p>Downloads the latest Kai release and configures it for your platform of choice.</p>
+            <p>OpenCode — Kai installed as your default agent:</p>
             <div class="step-code">
               <code id="code1">curl -fsSL https://kai.21no.de/scripts/installer.sh | bash -s -- latest --yes</code>
               <button class="copy-btn" onclick="copyText('code1')">Copy</button>
+            </div>
+            <p>Gemini CLI — Kai becomes your default persona:</p>
+            <div class="step-code">
+              <code id="code1b">curl -fsSL https://kai.21no.de/scripts/installer-gemini.sh | bash -s -- latest --yes</code>
+              <button class="copy-btn" onclick="copyText('code1b')">Copy</button>
+            </div>
+            <p>Claude Code — Kai available as an explicitly-invoked subagent:</p>
+            <div class="step-code">
+              <code id="code1c">curl -fsSL https://kai.21no.de/scripts/installer-claude.sh | bash -s -- latest --yes</code>
+              <button class="copy-btn" onclick="copyText('code1c')">Copy</button>
             </div>
           </div>
 
           <div class="step">
             <span class="step-num">02 — Verify</span>
             <h3>Check Installation</h3>
-            <p>Confirm OpenCode is installed and Kai agent definitions are loaded.</p>
+            <p>Confirm your platform's CLI is installed and Kai agent definitions are loaded.</p>
             <div class="step-code">
               <code id="code2">opencode --version</code>
               <button class="copy-btn" onclick="copyText('code2')">Copy</button>
@@ -375,7 +386,10 @@
           <div class="step">
             <span class="step-num">03 — Execute</span>
             <h3>Start Using Kai</h3>
-            <p>Run OpenCode with any task. Kai analyzes, routes, and orchestrates automatically.</p>
+            <p>
+              Run your platform's CLI with any task. Kai analyzes, routes, and orchestrates automatically. On Claude
+              Code, summon Kai with <code>claude --agent kai</code> or an <code>@agent-kai</code> mention.
+            </p>
             <div class="step-code">
               <code id="code3">opencode</code>
               <button class="copy-btn" onclick="copyText('code3')">Copy</button>
@@ -392,8 +406,8 @@
           <div class="section-label">Core Capabilities</div>
           <h2>Built for Autonomous Execution</h2>
           <p class="lead">
-            Kai operates through OpenCode, orchestrating specialized agents and enforcing quality gates across all
-            workflows.
+            Kai operates through OpenCode, Gemini CLI, and Claude Code, orchestrating specialized agents and enforcing
+            quality gates across all workflows.
           </p>
         </div>
 
@@ -507,12 +521,14 @@
     <section id="ecosystem" class="section">
       <div class="container">
         <div class="section-head">
-          <div class="section-label">Built on OpenCode</div>
+          <div class="section-label">Three Platforms, One Brain</div>
           <h2>Leverage the Entire Ecosystem</h2>
           <p class="lead">
-            Kai isn't just another tool. It's a complete orchestration layer that harnesses
-            <a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode's</a> powerful agent framework —
-            giving you instant access to specialized agents, persistent memory, and extensible workflows.
+            Kai isn't just another tool. It's a complete orchestration layer that runs on
+            <a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a>,
+            <a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">Gemini CLI</a>, and
+            <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> — giving you instant
+            access to specialized agents, persistent memory, and extensible workflows.
           </p>
         </div>
 
@@ -521,7 +537,7 @@
             <div class="card-icon accent">🔌</div>
             <h3>Drop-in Integration</h3>
             <p>
-              Install once, use everywhere. Kai integrates seamlessly with your existing OpenCode setup. No
+              Install once, use everywhere. Kai integrates seamlessly with your preferred AI coding platform. No
               configuration hell, no breaking changes.
             </p>
           </div>
@@ -530,7 +546,7 @@
             <div class="card-icon purple">🚀</div>
             <h3>Instant Productivity</h3>
             <p>
-              20+ specialized agents ready to work. From quick fixes to complex engineering pipelines, everything is
+              21 specialized agents ready to work. From quick fixes to complex engineering pipelines, everything is
               orchestrated automatically.
             </p>
           </div>
@@ -539,8 +555,8 @@
             <div class="card-icon green">🧩</div>
             <h3>Extensible by Design</h3>
             <p>
-              Built on OpenCode's agent framework. Add your own agents, customize workflows, and extend capabilities
-              without forking.
+              Portable across OpenCode, Gemini CLI, and Claude Code. Add your own agents, customize workflows, and
+              extend capabilities without forking.
             </p>
           </div>
 
@@ -556,7 +572,10 @@
           <div class="card">
             <div class="card-icon purple">⚙️</div>
             <h3>Zero Lock-in</h3>
-            <p>Pure OpenCode agents. No proprietary formats, no vendor lock-in. Switch, modify, or remove anytime.</p>
+            <p>
+              Standard Markdown agent definitions per platform. No proprietary formats, no vendor lock-in. Switch,
+              modify, or remove anytime.
+            </p>
           </div>
 
           <div class="card">
