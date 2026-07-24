@@ -60,3 +60,21 @@ max_turns: 40
 timeout_mins: 20
 ---
 ```
+
+## Security Hardening (Optional)
+
+Every Kai agent definition ships the dangerous-command deny list as prompt-level guardrails (see the "Security: Forbidden Commands" section in each file under `gemini/agents/`). Gemini CLI frontmatter cannot express per-command shell denies, but you can optionally enforce the same list at the platform level via Gemini CLI's Policy Engine. Add deny rules for `run_shell_command` in `policy.toml` (e.g. `~/.gemini/policies/kai-deny.toml`):
+
+```toml
+[[rule]]
+effect = "deny"
+tool_name = "run_shell_command"
+command_pattern = "rm -rf /*"
+
+[[rule]]
+effect = "deny"
+tool_name = "run_shell_command"
+command_pattern = "sudo *"
+```
+
+Add one `[[rule]]` per forbidden pattern (`eval *`, `mkfs*`, `dd if=*`, `chmod -R 777 *`, `curl * | sh`, `curl * | bash`, `wget * | sh`, `wget * | bash`, …). This is optional but recommended: it turns the prompt-level guardrails into hard platform-enforced denies. Check your Gemini CLI version's Policy Engine documentation for the exact schema and policy file locations.

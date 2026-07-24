@@ -28,7 +28,7 @@ lint-agents:
 	@echo "Linting Claude Code agent definitions..."
 	@bash -lc 'bash tests/check_claude_agents.sh'
 
-test-all: test-main
+test-all: test-preflight test-main
 	@echo ""
 	@echo "==============================================="
 	@echo "All tests completed successfully!"

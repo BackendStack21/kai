@@ -138,12 +138,17 @@ else
   VERSION="${VERSION#v}"
 
   if [[ "$VERSION" == "latest" ]]; then
-    info "Querying GitHub API for latest release..."
-    LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/"tag_name": *"\(.*\)"/\1/' || echo "")
-    if [[ -z "$LATEST_TAG" ]]; then
-      die "Failed to determine latest release version from GitHub API"
+    if [ "$DRY_RUN" = true ]; then
+      info "DRY-RUN: Would query GitHub API for latest release from $REPO"
+      LATEST_TAG="v0.0.0-dry-run"
+    else
+      info "Querying GitHub API for latest release..."
+      LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/"tag_name": *"\(.*\)"/\1/' || echo "")
+      if [[ -z "$LATEST_TAG" ]]; then
+        die "Failed to determine latest release version from GitHub API"
+      fi
+      info "Latest release: $LATEST_TAG"
     fi
-    info "Latest release: $LATEST_TAG"
     VERSION="${LATEST_TAG#v}"
     URLS=(
       "https://github.com/${REPO}/releases/download/${LATEST_TAG}/kai-claude-${LATEST_TAG}.zip"
@@ -167,13 +172,8 @@ if [ "$DRY_RUN" = true ]; then
   if $is_url; then
     info "DRY-RUN: Would download $URL -> $OUTPUT_DIR/$FILENAME"
   else
-    if [[ "${VERSION}" == "latest" ]]; then
-      info "DRY-RUN: Would query GitHub API for latest release from $REPO"
-      info "DRY-RUN: Would download latest kai-claude release zip"
-    else
-      info "DRY-RUN: Would attempt to download kai-claude-$VERSION.zip from $REPO releases (trying multiple URL patterns):"
-      for u in "${URLS[@]}"; do info "  $u"; done
-    fi
+    info "DRY-RUN: Would attempt to download kai-claude-$VERSION.zip from $REPO releases (trying multiple URL patterns):"
+    for u in "${URLS[@]}"; do info "  $u"; done
   fi
   info "DRY-RUN: Would extract the archive and copy 'claude/agents/' to $AGENTS_DIR (overwriting existing files)"
   if [ "$BACKUP" = true ]; then
@@ -255,5 +255,10 @@ echo
 echo "Restart Claude Code or start a new session, then invoke Kai with:"
 echo "  claude --agent kai        # session-wide"
 echo "  @agent-kai <task>         # per-task, without switching the whole session"
+echo
+echo "NOTE: Kai's orchestration requires subagents to spawn their own subagents,"
+echo "but Claude Code withholds the Agent tool from subagents by default."
+echo "Add this to the \"env\" block of ~/.claude/settings.json (see claude/README.md):"
+echo "  \"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH\": \"2\""
 
 exit 0

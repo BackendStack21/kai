@@ -27,7 +27,19 @@ Kai runs as a **subagent** on Claude Code. When invoked (via `--agent kai` or `@
 | **Learning** | postmortem, refactor-advisor |
 | **Utility** | executive-summarizer, jira-writer |
 
-Kai uses Claude Code's `Agent` tool to spawn subagents, with full support for nested orchestration (subagents can spawn subagents in Claude Code v2.1.172+).
+Kai uses Claude Code's `Agent` tool to spawn subagents, with support for nested orchestration (subagents spawning subagents) in recent Claude Code versions.
+
+> **Note — nested orchestration requires a settings opt-in.** Claude Code withholds the `Agent` tool from subagents by default, so Kai's orchestration chain (Kai → engineering-team → specialists) only works if you raise the spawn depth in `~/.claude/settings.json`:
+>
+> ```json
+> {
+>   "env": {
+>     "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2"
+>   }
+> }
+> ```
+>
+> Without this setting, engineering-team cannot invoke the specialists and the pipeline stalls at the orchestration step.
 
 ## Installation
 
@@ -49,3 +61,28 @@ color: cyan
 ```
 
 Kai agents don't use Claude Code's native `memory:` frontmatter field — project memory is handled entirely through the cross-platform `.kai/` directory convention (see root `README.md` §14), so the same memory is visible whether Kai runs under OpenCode, Claude Code, or another host.
+
+## Security Hardening
+
+Every Kai agent definition ships the dangerous-command deny list as prompt-level guardrails (see the "Security: Forbidden Commands" section in each file under `claude/agents/`). Claude Code frontmatter cannot express per-command shell denies, but you can enforce the same list at the platform level via `permissions.deny` in `~/.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(eval *)",
+      "Bash(mkfs*)",
+      "Bash(dd if=*)",
+      "Bash(chmod -R 777 *)",
+      "Bash(curl * | sh)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(wget * | bash)"
+    ]
+  }
+}
+```
+
+This is optional but recommended: it turns the prompt-level guardrails into hard platform-enforced denies.

@@ -122,12 +122,17 @@ else
   VERSION="${VERSION#v}"
 
   if [[ "$VERSION" == "latest" ]]; then
-    info "Querying GitHub API for latest release..."
-    LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/"tag_name": *"\(.*\)"/\1/' || echo "")
-    if [[ -z "$LATEST_TAG" ]]; then
-      die "Failed to determine latest release version from GitHub API"
+    if [ "$DRY_RUN" = true ]; then
+      info "DRY-RUN: Would query GitHub API for latest release from $REPO"
+      LATEST_TAG="v0.0.0-dry-run"
+    else
+      info "Querying GitHub API for latest release..."
+      LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/"tag_name": *"\(.*\)"/\1/' || echo "")
+      if [[ -z "$LATEST_TAG" ]]; then
+        die "Failed to determine latest release version from GitHub API"
+      fi
+      info "Latest release: $LATEST_TAG"
     fi
-    info "Latest release: $LATEST_TAG"
     VERSION="${LATEST_TAG#v}"
     VERSION_WITH_V="v${VERSION}"
     URLS=(
@@ -151,13 +156,8 @@ if [ "$DRY_RUN" = true ]; then
   if $is_url; then
     info "DRY-RUN: Would download $URL -> $OUTPUT_DIR/$FILENAME"
   else
-    if [[ "${VERSION}" == "latest" ]]; then
-      info "DRY-RUN: Would query GitHub API for latest release from $REPO"
-      info "DRY-RUN: Would download latest kai-gemini release zip"
-    else
-      info "DRY-RUN: Would attempt to download kai-gemini-$VERSION.zip from $REPO releases (trying multiple URL patterns):"
-      for u in "${URLS[@]}"; do info "  $u"; done
-    fi
+    info "DRY-RUN: Would attempt to download kai-gemini-$VERSION.zip from $REPO releases (trying multiple URL patterns):"
+    for u in "${URLS[@]}"; do info "  $u"; done
   fi
   info "DRY-RUN: Would extract the archive and copy 'gemini/agents/' to $AGENTS_DIR (overwriting existing files)"
   info "DRY-RUN: Would copy 'gemini/KAI.md' to $CONFIG_DIR/KAI.md (overwriting existing file)"

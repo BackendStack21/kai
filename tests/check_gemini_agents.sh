@@ -16,6 +16,9 @@
 #      another subagent — only Kai may be described as the invoker.
 #      (Gemini CLI subagents cannot invoke other subagents; Kai, the main
 #      agent, is the only one allowed to chain subagent calls.)
+#   7. The prompt-level forbidden-commands guardrail section is present
+#      (heading + all 10 forbidden patterns, mirroring the OpenCode deny
+#      list in tests/check_agents.sh).
 set -euo pipefail
 IFS=$'\n\t'
 
@@ -54,6 +57,23 @@ INVOKE_PATTERN='(invoke|invokes|invoking|call @|calls @|delegate|hand off|handof
 # Lines matching INVOKE_PATTERN are SAFE (Kai-attributed or explicit negation)
 # if they also match one of these — case-insensitive.
 SAFE_EXCLUDE='kai|❌|cannot invoke|never (call|invoke)|only kai|before invoking'
+
+# Forbidden-command patterns that must appear in every agent's
+# "Security: Forbidden Commands" section (mirrors the OpenCode deny list
+# in tests/check_agents.sh; Gemini CLI frontmatter cannot express
+# per-command shell denies, so the guardrail is prompt-level prose).
+FORBIDDEN_PATTERNS=(
+  '`rm -rf /*`'
+  '`sudo *`'
+  '`eval *`'
+  '`mkfs*`'
+  '`dd if=*`'
+  '`chmod -R 777 *`'
+  '`curl * | sh`'
+  '`curl * | bash`'
+  '`wget * | sh`'
+  '`wget * | bash`'
+)
 
 errors=0
 fail() { echo "[FAIL] $1"; errors=$((errors + 1)); }
@@ -111,6 +131,16 @@ for f in "$AGENTS_DIR"/*.md; do
       fail "$name: possible self-invocation (only Kai may invoke subagents): $line"
     done <<< "$violations"
   fi
+
+  # 7. Forbidden-commands guardrail section (heading + all 10 patterns)
+  if ! grep -qE '^##+ .*Forbidden Commands' "$f"; then
+    fail "$name: missing 'Security: Forbidden Commands' section heading"
+  fi
+  for pattern in "${FORBIDDEN_PATTERNS[@]}"; do
+    if ! grep -qF -- "$pattern" "$f"; then
+      fail "$name: missing forbidden-command pattern: $pattern"
+    fi
+  done
 done
 
 if [ "$errors" -gt 0 ]; then
