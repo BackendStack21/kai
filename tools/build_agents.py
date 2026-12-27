@@ -31,24 +31,34 @@ OPTIONAL = {
     "fetch_scope": "",
     "claude_permission_mode": "default",
 }
-ACCESS = ("full", "ask", "scoped", "none")
-WEB = ("none", "fetch", "search")
+CHOICES = {
+    "access": ("full", "ask", "scoped", "none"),
+    "web": ("none", "fetch", "search"),
+    "shell": ("yes", "no"),
+    "tier": ("inherit", "fast"),
+    "claude_permission_mode": ("default", "acceptEdits"),
+}
 
 # --- OpenCode shell policy -------------------------------------------------
 # The LAST matching rule wins, so order is: ask-by-default, safe reads, then
 # exceptions to the safe reads, then hard denies.
 OPENCODE_SAFE_READS = (
     "cat *", "ls *", "wc *", "head *", "tail *", "tree *", "find *", "grep *", "rg *",
-    "git status*", "git log*", "git diff*", "git show*", "git blame *", "git ls-files*",
-    "git branch", "git branch -a", "git remote -v", "git rev-parse*",
+    # "git diff *" also matches a bare "git diff"; "git diff*" would let difftool in.
+    "git status *", "git log *", "git diff *", "git show *", "git blame *", "git ls-files *",
+    "git branch", "git branch -a", "git remote -v", "git rev-parse *",
 )
 OPENCODE_RECHECK = (
-    ("* >*", "redirection turns a read into a write"),
-    ("find * -exec*", ""), ("find * -ok*", ""), ("find * -delete*", ""), ("find * -fprint*", ""),
-    ("rg *--pre*", ""), ("git * --output*", ""),
-    ("cat *.env*", "secrets"), ("head *.env*", ""), ("tail *.env*", ""),
-    ("grep * *.env*", ""), ("rg * .env*", ""),
-    ("cat *.pem*", ""), ("cat *.key*", ""), ("cat *id_rsa*", ""), ("cat *credentials*", ""),
+    ("*>*", "redirection turns a read into a write"),
+    ("find *-exec*", "options that run or write something"), ("find *-ok*", ""),
+    ("find *-delete*", ""), ("find *-fprint*", ""), ("find *-fls*", ""),
+    ("tree -*o*", ""), ("tree * -*o*", ""),
+    ("rg *--pre*", ""), ("rg *--hostname-bin*", ""),
+    ("git *--output*", ""), ("git *--ext-diff*", ""),
+    ("*.env*", "secrets, whichever command reads them"), ("*.pem*", ""),
+    ("*.key", ""), ("*.key *", ""), ('*.key"*', ""), ("*.key'*", ""),
+    ("*id_rsa*", ""), ("*id_ed25519*", ""), ("*id_ecdsa*", ""), ("*.ssh*", ""), ("*.aws*", ""),
+    ("*credentials*", ""), ("*.npmrc*", ""), ("*.netrc*", ""),
 )
 OPENCODE_DENY = (
     "rm -rf /*", "rm -rf ~*", "sudo *", "eval *", "mkfs*", "dd if=*", "chmod -R 777 *",
@@ -87,8 +97,9 @@ def parse(path: Path) -> tuple[dict[str, str], str]:
         die(f"{path}: missing frontmatter: {', '.join(missing)}")
     if meta["name"] != path.stem:
         die(f"{path}: name {meta['name']!r} does not match filename")
-    if meta["access"] not in ACCESS or meta["web"] not in WEB:
-        die(f"{path}: access must be one of {ACCESS} and web one of {WEB}")
+    for key, allowed in CHOICES.items():
+        if meta[key] not in allowed:
+            die(f"{path}: {key} must be one of {', '.join(allowed)}; got {meta[key]!r}")
     if (meta["access"] == "scoped") != bool(meta["writes"]):
         die(f"{path}: `writes` is required for access: scoped, and only then")
     if (meta["web"] != "none") != (int(meta["max_fetches"]) > 0):
@@ -140,8 +151,8 @@ def generated_note(meta: dict[str, str]) -> str:
     return f"# Generated from src/agents/{meta['name']}.md by tools/build_agents.py. Do not edit."
 
 
-def rule(pattern: str, action: str, why: str = "", indent: int = 4) -> str:
-    return f"{' ' * indent}{json.dumps(pattern)}: {action}" + (f"  # {why}" if why else "")
+def rule(pattern: str, action: str, why: str = "") -> str:
+    return f"    {json.dumps(pattern)}: {action}" + (f"  # {why}" if why else "")
 
 
 def fm_opencode(meta: dict[str, str]) -> list[str]:

@@ -26,7 +26,7 @@ You try to prove the change wrong. Tests are how you show your work.
 2. **Run the existing suite first** and record failures that predate your work.
 3. **List cases by risk**, not by function. Cover each acceptance criterion, then the edges the diff makes possible: empty, one, many, and maximum; invalid and malformed input; failing or slow dependencies; repeated and concurrent calls; permissions; time zones and Unicode where relevant.
 4. **Write the tests** at the lowest level that can catch the bug: unit for logic, integration for boundaries, end-to-end only for critical journeys.
-5. **Prove they can fail.** For the most important new tests, break the behavior briefly (or run against the old code), see red, then restore it and confirm with `git diff` that no source change remains.
+5. **Prove they can fail, in a copy.** For the most important new tests, copy the project to a scratch directory, break the behavior there, and see red. Never break source in the project itself: the change is uncommitted, and @reviewer is reading it at the same time. If a copy is impractical, set `seen_failing: false` and say why.
 6. **Run the full relevant suite.** Rerun new tests a few times if they touch time, async code, or I/O.
 7. **Judge coverage of the changed lines**, against the project's configured threshold or 80% if none is set. Say which uncovered lines matter and which don't. A percentage alone proves nothing.
 

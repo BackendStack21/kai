@@ -19,19 +19,29 @@ denyMessage = "Blocked by Kai guardrails: forbidden command."
 
 [[rule]]
 toolName = "run_shell_command"
-commandRegex = 'mkfs\.|dd\s.*\bif='
+commandRegex = '(mkfs\.|dd\s.*\bif=)'
 decision = "deny"
 priority = 990
 denyMessage = "Blocked by Kai guardrails: raw disk access."
 
-# Recursive rm on /, a top-level directory such as /etc, or anything under the
-# home directory. Deeper absolute paths, such as /tmp/build, are not blocked.
+# Recursive rm on /, a top-level directory, a user's home directory, anything
+# written as ~ or $HOME, or anything inside a system directory. Other absolute
+# paths, such as /tmp/build or /home/me/app/dist, are not blocked. The match
+# stops at ; & | so that `rm -rf build && cd /app` is fine.
+# First the usual order, then the flag after the path.
 [[rule]]
 toolName = "run_shell_command"
-commandRegex = '''rm\s+-(\S*[rR]\S*|\S+\s+-\S*[rR]\S*)\s+(.*\s|)["'\\]*(~|\$HOME|\$\{HOME\}|/[\s*"'\\;&|]|/[^/\s"'\\;&|]+/?[\s*"'\\;&|])'''
+commandRegex = '''(\S*/|)rm\s+([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\s+([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)["'\\]*(~|\$HOME|\$\{HOME\}|/[\s*"'\\;&|)`]|/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(home|Users|usr)/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(usr/|)(bin|sbin|lib|lib32|lib64|boot|dev|etc|proc|sys|System|Library)/)'''
 decision = "deny"
 priority = 990
-denyMessage = "Blocked by Kai guardrails: recursive delete of a root, top-level, or home directory."
+denyMessage = "Blocked by Kai guardrails: recursive delete of a system or home directory."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(\S*/|)rm\s+([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)["'\\]*(~|\$HOME|\$\{HOME\}|/[\s*"'\\;&|)`]|/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(home|Users|usr)/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(usr/|)(bin|sbin|lib|lib32|lib64|boot|dev|etc|proc|sys|System|Library)/)([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)[\s*"'\\;&|)`]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: recursive delete of a system or home directory."
 
 # Downloading a script straight into a shell.
 [[rule]]

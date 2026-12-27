@@ -17,6 +17,7 @@ lint-agents: ## Check that generated agents are current and valid
 	@bash tests/check_agents.sh
 	@bash tests/check_gemini_agents.sh
 	@bash tests/check_claude_agents.sh
+	@python3 tests/check_guardrails.py
 
 test-preflight: lint-agents ## Lint agents and check installer permissions
 	@bash tests/check_executables.sh

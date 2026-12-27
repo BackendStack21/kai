@@ -6,7 +6,8 @@
 #      one unknown field and the agent does not load.
 #   2. Every tool is a real Gemini CLI tool name.
 #   3. The agent says that only Kai can invoke subagents.
-# Also checks KAI.md, the GEMINI.md import, and the optional policy file.
+# Also checks KAI.md and the GEMINI.md import. The policy file is tested by
+# tests/check_guardrails.py.
 set -euo pipefail
 IFS=$'\n\t'
 
@@ -38,14 +39,5 @@ done
 
 check_common "$ROOT_DIR/gemini/KAI.md" "Gemini CLI"
 grep -qxF "@KAI.md" "$ROOT_DIR/gemini/GEMINI.md" || fail "GEMINI.md: must import @KAI.md"
-
-policy="$ROOT_DIR/gemini/policies/kai-guardrails.toml"
-if [ -f "$policy" ]; then
-  # Gemini CLI drops regexes with a quantified group and loads the rest.
-  ! grep -E '^commandRegex' "$policy" | grep -qE '\)[*+?{]' ||
-    fail "kai-guardrails.toml: quantifier after a group; Gemini CLI would drop this rule"
-else
-  fail "gemini/policies/kai-guardrails.toml is missing"
-fi
 
 finish "Gemini CLI"

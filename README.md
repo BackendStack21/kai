@@ -401,7 +401,7 @@ RETURN: [the agent's report, plus anything specific]
 - **Secrets.** Agents don't open `.env`, keys, or credential files without your approval, and write placeholders instead of values.
 - **Git hooks and agent definitions** are never modified.
 
-On OpenCode, writes to `.git/` are denied, and shell reads of common secret files ask first.
+On OpenCode, edits in `.git/` are denied, and a shell command that names a common secret file asks first. A recursive search can still reach a secret without naming it, so keep real secrets out of the project.
 
 ### Temperature
 

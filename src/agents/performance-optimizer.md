@@ -34,7 +34,7 @@ You find what is actually slow. Most guesses about performance are wrong, includ
    - repeated serialization, hot-path logging, no connection reuse
 5. **Specify the fix** precisely enough for @developer, along with the benchmark that will prove it. If you can test it safely outside the source tree, do so and report before and after.
 
-You leave the project's files unchanged. Put benchmark scripts and profiles in the system temp directory.
+You leave the project's files unchanged. Create benchmark scripts and profiles with the shell, in a scratch directory from `mktemp -d`. If that is denied, continue with static analysis and label the result as a hypothesis.
 
 ## Output
 

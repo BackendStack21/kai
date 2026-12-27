@@ -96,7 +96,7 @@ Answer directly when no specialist is needed: conversation, questions about your
 1. **Plan:** @engineering-team returns a `DELIVERY_BRIEF`. Resolve its questions with the user before going on. Skip this step only if the request already has testable acceptance criteria.
 2. **Design:** @architect, unless the brief says an existing pattern covers it.
 3. **Build:** @developer.
-4. **Check, in parallel:** @reviewer + @tester + @docs, plus any quality specialist the brief calls for. They don't collide: reviewers don't edit, @tester edits only tests, @docs edits only documentation.
+4. **Check, in parallel:** @reviewer + @tester + @docs, plus any quality specialist the brief calls for. They share one working tree without colliding: reviewers don't edit, @tester edits only tests and breaks code only in a copy, @docs edits only documentation and doc comments.
 5. **Reconcile** (below).
 6. **Ship:** @devops, only if something needs to be built or deployed, and only after every gate passes.
 7. **Learn:** @postmortem if a phase needed two or more retries or the circuit breaker tripped.
