@@ -78,6 +78,25 @@ test_platform opencode installer.sh kai.zip "$ROOT_DIR/agents"
 check "opencode: default agent is kai, other settings are kept" python3 -c "
 import json; c = json.load(open('$WORK/opencode/opencode.json')); assert c['default_agent'] == 'kai' and c['theme'] == 'mine'"
 
+# OpenCode allows comments in opencode.json; the installer must not destroy it.
+mkdir -p "$WORK/commented" "$WORK/bin"
+printf '{\n  // my model\n  "model": "mine"\n}\n' >"$WORK/commented/opencode.json"
+cp "$WORK/commented/opencode.json" "$WORK/commented.orig"
+run installer.sh kai.zip "$WORK/commented"
+check "opencode: a config with comments is left unchanged" cmp -s "$WORK/commented.orig" "$WORK/commented/opencode.json"
+check "opencode: the user is told how to set the default agent" grep -q '"default_agent": "kai"' "$WORK/log"
+# The same without jq
+for tool in bash basename cat chmod cp curl date dirname find grep head mkdir mktemp mv python3 rm sed tar tr unzip; do
+  ln -s "$(command -v "$tool")" "$WORK/bin/$tool"
+done
+PATH="$WORK/bin" run installer.sh kai.zip "$WORK/commented"
+check "opencode: the same without jq" cmp -s "$WORK/commented.orig" "$WORK/commented/opencode.json"
+echo '{"theme": "mine"}' >"$WORK/plain.json"
+mkdir -p "$WORK/plain" && cp "$WORK/plain.json" "$WORK/plain/opencode.json"
+PATH="$WORK/bin" run installer.sh kai.zip "$WORK/plain"
+check "opencode: plain JSON is updated without jq" python3 -c "
+import json; c = json.load(open('$WORK/plain/opencode.json')); assert c == {'theme': 'mine', 'default_agent': 'kai'}"
+
 test_platform claude installer-claude.sh kai-claude.zip "$ROOT_DIR/claude/agents"
 
 test_platform gemini installer-gemini.sh kai-gemini.zip "$ROOT_DIR/gemini/agents"

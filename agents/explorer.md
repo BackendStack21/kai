@@ -114,7 +114,8 @@ EXPLORATION_REPORT:
   impact: [{ location: "[file:line]", effect: "[breaks | needs update | safe]" }]   # impact questions only
   uncertain: ["[inferred, not confirmed]"]
   searched: ["[query]"]                                     # when the answer is "none" or partial
-  recommendations: ["[follow-up and agent, if any]"]
+  assumptions: []
+  next: "[agent and reason, or none]"
 ```
 
 Quote code only when the exact lines are the answer, and then no more than about 15 of them.

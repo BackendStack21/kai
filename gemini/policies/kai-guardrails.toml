@@ -12,7 +12,7 @@
 
 [[rule]]
 toolName = "run_shell_command"
-commandPrefix = ["sudo", "eval", "mkfs", "chmod -R 777"]
+commandPrefix = ["sudo", "eval", "mkfs"]
 decision = "deny"
 priority = 990
 denyMessage = "Blocked by Kai guardrails: forbidden command."
@@ -43,10 +43,33 @@ decision = "deny"
 priority = 990
 denyMessage = "Blocked by Kai guardrails: recursive delete of a system or home directory."
 
-# Downloading a script straight into a shell.
+# World-writable trees, with the flag before or after the mode.
 [[rule]]
 toolName = "run_shell_command"
-commandRegex = '''(.*[\s;&|(]|)(curl|wget)\s.*\|\s*(sudo\s+|)(/\S*/|)(sh|bash|zsh|dash|ksh)[\s"\\;&|)]'''
+commandRegex = '''chmod\s+([^;&|\\]*\s|)((-[a-zA-Z]*R[a-zA-Z]*|--recursive)\s+([^;&|\\]*\s|)0?777|0?777\s+([^;&|\\]*\s|)(-[a-zA-Z]*R[a-zA-Z]*|--recursive))[\s"\\;&|)]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: world-writable directory tree."
+
+# Running a downloaded script unread: piped into a shell (but not `|| bash x`),
+# passed as `bash -c "$(curl ...)"`, or as `bash <(curl ...)`.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(.*([;&|(]|\\n)\s*|)(curl|wget)\s([^;&]*|[^;&"']*["'][^"']*["'][^;&]*|[^;&]*>&[^;&]*)[^|;&]\|\s*(sudo\s+|)(/\S*/|)(sh|bash|zsh|dash|ksh)[\s"\\;&|)]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(/\S*/|)(sh|bash|zsh|dash|ksh)\s+-[a-z]*c\s+["'\\]*(\$\(|`)\s*(curl|wget)\s'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''((/\S*/|)(sh|bash|zsh|dash|ksh)|source|\.)\s+([^;&|]*\s|)<\(\s*(curl|wget)\s'''
 decision = "deny"
 priority = 990
 denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."

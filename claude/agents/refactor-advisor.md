@@ -80,6 +80,7 @@ REFACTOR_ADVISOR_REPORT:
   top: [{ id: "TD-001", title: "[title]", location: "[file:line]", remedy: "[first step]" }]
   resolved_since_last_scan: []
   scope: "[what was and wasn't scanned]"
+  assumptions: []
   next: "[usually developer for a P1 item, or none]"
 ```
 

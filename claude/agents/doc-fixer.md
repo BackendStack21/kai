@@ -33,6 +33,8 @@ DOC_FIX_REPORT:
       verified_by: "[how you know that the new text is right]"
   left_alone: ["[occurrence, and why]"]
   escalated: "[reason, or none]"
+  assumptions: []
+  next: "[docs if escalated, or none]"
 ```
 
 ## Limitations

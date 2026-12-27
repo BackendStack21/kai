@@ -63,6 +63,7 @@ EXECUTIVE_SUMMARY_REPORT:
   bottom_line: "[one sentence]"
   decision_required: "[decision, or none]"
   source_gaps: ["[what leadership will ask that the source doesn't answer]"]
+  assumptions: []
   next: "[agent and reason, or none]"
 ```
 

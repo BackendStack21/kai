@@ -38,6 +38,11 @@ for f in "$AGENTS_DIR"/*.md; do
 done
 
 check_common "$ROOT_DIR/gemini/KAI.md" "Gemini CLI"
+
+# Gemini CLI replaces any @word in an imported file, outside code spans, with the
+# contents of that path or an "Import failed" comment.
+imports="$(sed '/^```/,/^```/d; s/`[^`]*`//g' "$ROOT_DIR/gemini/KAI.md" | grep -oE '(^|[[:space:](])@[A-Za-z./~][^[:space:]]*' | tr '\n' ' ' || true)"
+[ -z "$imports" ] || fail "KAI.md: Gemini CLI would try to import: $imports"
 grep -qxF "@KAI.md" "$ROOT_DIR/gemini/GEMINI.md" || fail "GEMINI.md: must import @KAI.md"
 
 finish "Gemini CLI"

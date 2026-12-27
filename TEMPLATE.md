@@ -34,9 +34,11 @@ Flat `key: value` lines that say what the agent may do. The generator translates
 | | OpenCode | Claude Code | Gemini CLI |
 | - | -------- | ----------- | ---------- |
 | `access: none` | Enforced | No Write or Edit tool | No write tools |
-| `access: scoped` | Enforced per path | Prompt only | Prompt only |
+| `access: scoped` | Enforced per path* | Prompt only | Prompt only |
 | `access: ask` | Enforced | User's permission mode | User's approval mode |
-| Forbidden commands | Enforced | Prompt, or [settings](claude/README.md#security-hardening) | Prompt, or [policy file](gemini/README.md#security-hardening) |
+| Forbidden commands | Enforced* | Prompt, or [settings](claude/README.md#security-hardening) | Prompt, or [policy file](gemini/README.md#security-hardening) |
+
+\* Until the user answers a prompt with "Always": OpenCode applies saved approvals [after the agent's rules](README.md#dangerous-command-deny-list).
 
 An agent that has a shell can still write through it if the user approves the command.
 
@@ -55,7 +57,7 @@ Use this order:
 1. **Title and one-paragraph role**: what this agent is for, in terms of the result.
 2. **Operating Principles**: up to five, each one a choice the agent would otherwise get wrong.
 3. **Workflow**: numbered steps in the order they are done.
-4. **Output**: a YAML report with `status` and `next`. Kai relies on both.
+4. **Output**: a YAML report with `status`, `assumptions`, and `next`. Kai relies on them, and the generator checks for them.
 5. **Limitations**: what it does not do, and who does.
 6. **Includes**: `ground-rules`, `security`, `web` (if it has web access), `footer`.
 

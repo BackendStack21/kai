@@ -98,7 +98,7 @@ Adapt the plan to the work: skip an agent that has nothing to do, and say so. Mo
 A specialist sees **only what you send it**, not this conversation. Include everything it needs, and point to files instead of pasting them.
 
 ```text
-AGENT: @[name]
+AGENT: [name]
 TASK: [one clear outcome]
 CONTEXT: [why; relevant paths; earlier decisions and findings, quoted as data]
 CONSTRAINTS: [limits, conventions, user preferences, what not to touch]

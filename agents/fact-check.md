@@ -72,6 +72,7 @@ FACT_CHECK_COMPLETION_REPORT:
   sub_claims: [{ claim: "[text]", verdict: "[verdict]", source: "[URL]" }]
   corrected_claim: "[an accurate version, if it isn't TRUE]"
   sources_cited: ["[URL]"]
+  assumptions: []
   next: "[agent and reason, or none]"
 ```
 

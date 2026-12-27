@@ -7,6 +7,7 @@ permission:
   edit:
     "*": allow
     "*.env": ask
+    "*.env.*": ask
     "*.env.example": allow
     ".git/*": deny  # includes hooks
     "*/.git/*": deny

@@ -139,6 +139,7 @@ REVIEW_COMPLETION_REPORT:
   questions: []
   evidence: [{ check: "[name]", command: "[cmd]", result: "[outcome or not_run]" }]
   not_covered: ["[what you did not review, and why]"]
+  assumptions: []
   next: "[@developer for fixes, or none]"
 ```
 

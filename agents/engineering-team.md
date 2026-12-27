@@ -135,6 +135,7 @@ DELIVERY_BRIEF:
     - question: "[specific]"
       recommended: "[default]"
   assumptions: []
+  next: "[first agent in the plan, or none if blocked]"
 ```
 
 ## Limitations

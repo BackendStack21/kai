@@ -80,6 +80,7 @@ SECURITY_AUDIT_COMPLETE:
   secrets_found: [{ location: "[file:line]", type: "[kind, never the value]", action: rotate }]
   evidence: [{ check: "[name]", command: "[cmd]", result: "[outcome or not_run]" }]
   not_covered: ["[area, and why]"]
+  assumptions: []
   next: "[@developer for fixes, @architect for design flaws, or none]"
 ```
 

@@ -42,6 +42,7 @@ QUICK_REVIEW_REPORT:
       fix: "[specific change]"
   suggestions: []                       # optional, never blocking
   evidence: [{ check: "[lint]", command: "[cmd]", result: "[outcome or not_run]" }]
+  assumptions: []
   next: "[developer for fixes, reviewer for escalation, or none]"
 ```
 

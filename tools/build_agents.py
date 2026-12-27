@@ -104,6 +104,10 @@ def parse(path: Path) -> tuple[dict[str, str], str]:
         die(f"{path}: `writes` is required for access: scoped, and only then")
     if (meta["web"] != "none") != (int(meta["max_fetches"]) > 0):
         die(f"{path}: `max_fetches` must be > 0 exactly when web access is granted")
+    if meta["name"] != "kai":
+        for field in ("status", "assumptions", "next"):
+            if not re.search(rf"^  {field}:", m.group(2), re.M):
+                die(f"{path}: the report in '## Output' has no `{field}` field; Kai relies on it")
     return meta, m.group(2).strip() + "\n"
 
 
@@ -139,8 +143,9 @@ def render_body(body: str, meta: dict[str, str], platform: str, version: str, na
         f"{meta['name']}: unknown or empty variable {m.group(0)}"), body)
     if stray := re.search(r"<!-- (?:only:|end\b|include:).*?-->", body):
         die(f"{meta['name']}: unbalanced directive {stray.group(0)}")
-    if platform == "claude":
-        # Claude Code's mention syntax is @agent-<name>; prose uses bare names.
+    if platform == "claude" or (platform == "gemini" and meta["name"] == "kai"):
+        # Claude Code's mention syntax is @agent-<name>, and Gemini CLI reads any
+        # @word in KAI.md as a file to import. Both get bare names.
         alt = "|".join(sorted(names, key=len, reverse=True))
         body = re.sub(rf"(?<![\w/-])@({alt})\b", r"\1", body)
     return re.sub(r"\n{3,}", "\n\n", body).strip() + "\n"
@@ -174,7 +179,7 @@ def fm_opencode(meta: dict[str, str]) -> list[str]:
         out += [rule(p, "allow") for g in globs(meta) for p in (g, f"*/{g}")]
     else:
         out += ["  edit:", rule("*", "allow" if meta["access"] == "full" else "ask"),
-                rule("*.env", "ask"), rule("*.env.example", "allow" if meta["access"] == "full" else "ask"),
+                rule("*.env", "ask"), rule("*.env.*", "ask"), rule("*.env.example", "allow" if meta["access"] == "full" else "ask"),
                 rule(".git/*", "deny", "includes hooks"), rule("*/.git/*", "deny")]
     if meta["shell"] == "no":
         out.append("  bash: deny")

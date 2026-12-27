@@ -76,6 +76,7 @@ POSTMORTEM_REPORT:
       when: "[condition]"
       action: "[action]"
   permanent_fix: "[code or CI change that would make the rule unnecessary, and its agent]"
+  assumptions: []
   next: "[agent and reason, or none]"
 ```
 

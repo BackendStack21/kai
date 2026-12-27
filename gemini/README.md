@@ -71,4 +71,4 @@ curl -fsSL https://raw.githubusercontent.com/BackendStack21/kai/v2.0.0/gemini/po
   -o ~/.gemini/policies/kai-guardrails.toml
 ```
 
-It denies `sudo`, `eval`, `mkfs`, `dd if=`, `chmod -R 777`, recursive deletes of system and home directories, and piping a download into a shell, in every approval mode including YOLO. The installer doesn't add it for you, because it applies to all of Gemini CLI, not only to Kai.
+It denies `sudo`, `eval`, `mkfs`, `dd if=`, `chmod -R 777`, recursive deletes of system and home directories, and running a downloaded script unread (`curl … | sh`, `bash -c "$(curl …)"`, `bash <(curl …)`), in every approval mode including YOLO. The installer doesn't add it for you, because it applies to all of Gemini CLI, not only to Kai.

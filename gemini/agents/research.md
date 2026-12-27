@@ -76,6 +76,7 @@ RESEARCH_COMPLETION_REPORT:
   confidence_reason: "[why]"
   sources_cited: ["[URL]"]
   open_questions: []
+  assumptions: []
   next: "[agent and reason, or none]"
 ```
 

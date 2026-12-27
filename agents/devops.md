@@ -7,6 +7,7 @@ permission:
   edit:
     "*": allow
     "*.env": ask
+    "*.env.*": ask
     "*.env.example": allow
     ".git/*": deny  # includes hooks
     "*/.git/*": deny
@@ -126,6 +127,7 @@ DEPLOYMENT_READY:
   required_secrets: ["[NAME: purpose, never the value]"]
   rollback: "[exact steps]"
   approvals_needed: [{ command: "[cmd]", effect: "[what it does]" }]
+  assumptions: []
   next: "[agent and reason, or none]"
 ```
 

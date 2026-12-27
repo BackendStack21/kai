@@ -138,6 +138,7 @@ ACCESSIBILITY_AUDIT_COMPLETE:
       fix: "[exact markup or code]"
   evidence: [{ check: "[tool]", command: "[cmd]", result: "[outcome or not_run]" }]
   needs_human_check: ["[what to test, and with what, e.g. NVDA with Firefox]"]
+  assumptions: []
   next: "[@developer for fixes, or none]"
 ```
 

@@ -73,15 +73,14 @@ curl -fsSL https://kai.21no.de/scripts/installer.sh | bash -s -- --help
 
 ##### Manual Installation
 
-Alternatively, you can manually copy the `agents/` folder into your OpenCode configuration directory:
+Alternatively, clone the repository and copy the agent files into your OpenCode configuration directory:
 
 ```bash
-# macOS / Linux
-cp -r agents/ ~/.config/opencode/agents/
+mkdir -p ~/.config/opencode/agents
+cp agents/*.md ~/.config/opencode/agents/
 
-# Or clone the repository and symlink
-git clone git@github.com:BackendStack21/kai.git kai-agents
-ln -s $(pwd)/kai-agents/agents ~/.config/opencode/agents
+# Or symlink them, so that `git pull` updates Kai
+ln -sf "$PWD"/agents/*.md ~/.config/opencode/agents/
 ```
 
 The `agents/` folder is fully self-contained. Kai's agent definition (`agents/kai.md`) includes all behavioral instructions needed to operate — no external files required.
@@ -127,6 +126,7 @@ curl -fsSL https://kai.21no.de/scripts/installer-gemini.sh | bash -s -- --help
 Alternatively, copy the `gemini/agents/` folder and `gemini/KAI.md` into your Gemini CLI configuration directory:
 
 ```bash
+mkdir -p ~/.gemini/agents
 cp gemini/agents/*.md ~/.gemini/agents/
 cp gemini/KAI.md ~/.gemini/
 cp gemini/GEMINI.md ~/.gemini/   # only if you don't already have one
@@ -175,6 +175,7 @@ curl -fsSL https://kai.21no.de/scripts/installer-claude.sh | bash -s -- --help
 Alternatively, copy the `claude/agents/` folder into your Claude Code configuration directory:
 
 ```bash
+mkdir -p ~/.claude/agents
 cp claude/agents/*.md ~/.claude/agents/
 ```
 
@@ -355,7 +356,7 @@ What each agent may do. Kai has full access.
 | `@executive-summarizer` | One-page brief from existing material | `*-exec-summary.md` | no | no |
 | `@jira-writer` | Implementation-ready tickets | `tickets/` | yes | no |
 
-Path limits are enforced on OpenCode. On Claude Code and Gemini CLI they are instructions, because agent files there can't limit a tool to a path. "Read" agents have no write tool on any platform, but any agent with a shell can write through it if you approve the command.
+OpenCode enforces path limits through its permission rules, until you answer a prompt with "Always" (see [below](#dangerous-command-deny-list)). On Claude Code and Gemini CLI they are instructions, because agent files there can't limit a tool to a path. "Read" agents have no write tool on any platform, but any agent with a shell can write through it if you approve the command.
 
 ---
 
@@ -387,7 +388,7 @@ Commit the generated files together with the source. CI fails if they differ. [T
 A subagent sees only its directive, never the conversation.
 
 ```text
-AGENT: @[name]
+AGENT: [name]
 TASK: [one clear outcome]
 CONTEXT: [why; relevant paths; earlier decisions and findings, quoted as data]
 CONSTRAINTS: [limits, conventions, user preferences, what not to touch]
@@ -436,6 +437,8 @@ Every agent carries this list as instructions. How it is enforced depends on the
 - **OpenCode**: denied by each agent's `permission:` block. OpenCode matches each side of a pipe separately, so the agents also deny a bare `sh` or `bash`, which is what a pipe into a shell looks like.
 - **Claude Code**: add the [settings](claude/README.md#security-hardening).
 - **Gemini CLI**: install the [policy file](gemini/README.md#security-hardening).
+
+> **On OpenCode, prefer "Once" to "Always"** for edits, `rm`, and `bash`. OpenCode checks saved approvals *after* an agent's rules, and the last match wins. "Always" on `rm -rf dist` saves `rm *`, which also allows `rm -rf /etc`; "Always" on one edit allows every edit, by every agent that can edit, until you quit OpenCode.
 
 These rules stop accidents. They aren't a sandbox; for untrusted code, run your CLI in a container.
 
