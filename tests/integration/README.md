@@ -2,10 +2,12 @@ Integration test instructions
 
 Run locally with Docker Compose:
 
-1. Build and run the test service (it uses the official Ubuntu image):
+1. Build and run the test service (it uses the official Debian image):
    docker compose up --build --abort-on-container-exit --exit-code-from tester
 
 2. The test runs inside the container and will print PASS/FAIL messages.
+
+For a fast check of all three installers without Docker, run `make test-installers`.
 
 Notes:
 

@@ -8,7 +8,7 @@ To use Kai as your orchestrator on Gemini CLI:
 # Kai is always active — just start Gemini CLI
 gemini
 
-# Or explicitly route to a specialist
+# Or go straight to a specialist
 @architect design the API
 @explorer how does auth work?
 ```
@@ -38,43 +38,37 @@ See the root [README.md](../README.md#gemini-cli) "Gemini CLI" install section f
 
 ## Agent File Format
 
-Each agent is a Markdown file with YAML frontmatter following Gemini CLI's subagent specification:
+The files in `gemini/agents/` and `gemini/KAI.md` are generated from `src/agents/`. Don't edit them; see [TEMPLATE.md](../TEMPLATE.md).
 
 ```yaml
 ---
-name: agent_name
-description: What the agent does and when to use it
+name: agent-name
+description: "What the agent does and when to use it"
 kind: local
 tools:
   - read_file
-  - write_file
-  - replace
-  - run_shell_command
-  - grep_search
-  - glob
   - list_directory
-  - google_web_search
-  - write_todos
+  - glob
+  - grep_search
+  - run_shell_command
 temperature: 0.1
-max_turns: 40
-timeout_mins: 20
+max_turns: 30
+timeout_mins: 15
 ---
 ```
 
-## Security Hardening (Optional)
+Gemini CLI's schema is strict: one unknown field and the agent doesn't load.
 
-Every Kai agent definition ships the dangerous-command deny list as prompt-level guardrails (see the "Security: Forbidden Commands" section in each file under `gemini/agents/`). Gemini CLI frontmatter cannot express per-command shell denies, but you can optionally enforce the same list at the platform level via Gemini CLI's Policy Engine. Add deny rules for `run_shell_command` in `policy.toml` (e.g. `~/.gemini/policies/kai-deny.toml`):
+**Review-only agents** (reviewer, quick-reviewer, security-auditor, performance-optimizer, accessibility-expert, explorer, engineering-team) have no write tools.
 
-```toml
-[[rule]]
-effect = "deny"
-tool_name = "run_shell_command"
-command_pattern = "rm -rf /*"
+## Security Hardening
 
-[[rule]]
-effect = "deny"
-tool_name = "run_shell_command"
-command_pattern = "sudo *"
+Every Kai agent carries the forbidden-command list as instructions. To enforce it, install the [policy file](policies/kai-guardrails.toml) that ships with Kai:
+
+```bash
+mkdir -p ~/.gemini/policies
+curl -fsSL https://raw.githubusercontent.com/BackendStack21/kai/v2.0.0/gemini/policies/kai-guardrails.toml \
+  -o ~/.gemini/policies/kai-guardrails.toml
 ```
 
-Add one `[[rule]]` per forbidden pattern (`eval *`, `mkfs*`, `dd if=*`, `chmod -R 777 *`, `curl * | sh`, `curl * | bash`, `wget * | sh`, `wget * | bash`, …). This is optional but recommended: it turns the prompt-level guardrails into hard platform-enforced denies. Check your Gemini CLI version's Policy Engine documentation for the exact schema and policy file locations.
+It denies `sudo`, `eval`, `mkfs`, `dd if=`, `chmod -R 777`, recursive deletes of system and home directories, and piping a download into a shell, in every approval mode including YOLO. The installer doesn't add it for you, because it applies to all of Gemini CLI, not only to Kai.

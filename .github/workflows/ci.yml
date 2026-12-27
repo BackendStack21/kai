@@ -6,25 +6,39 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  preflight-and-tests:
+  lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check generated agents and installer permissions
+        run: make test-preflight
 
-      - name: Ensure docker is available
-        run: |
-          docker --version
-          if ! docker compose version >/dev/null 2>&1; then echo "Docker Compose not available"; fi
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test all three installers
+        run: make test-installers
 
-      - name: Run preflight checks
-        run: |
-          bash tests/check_executables.sh
-
-      - name: Run integration tests (make test-all)
-        run: |
-          make test-all
-        env:
-          CI: "true"
+  integration:
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the OpenCode installer in a clean container
+        run: make test-main

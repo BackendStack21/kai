@@ -325,20 +325,16 @@ fi
 
 # Confirm overwrite unless --yes was provided
 if [ -d "$AGENTS_DIR" ] && [ "$AUTO_YES" = false ]; then
-  read -r -p "This will overwrite existing files in $AGENTS_DIR. Proceed? [y/N] " yn
+  read -r -p "This will overwrite Kai's files in $AGENTS_DIR (your own agents are kept). Proceed? [y/N] " yn
   if [[ ! "$yn" =~ ^[Yy]$ ]]; then
     die "Aborted by user."
   fi
 fi
 
-info "Copying agents from $AGENTS_SRC -> $AGENTS_DIR (existing files will be overwritten)"
+info "Copying agents from $AGENTS_SRC -> $AGENTS_DIR (Kai's files are overwritten, your own agents are kept)"
 mkdir -p "$AGENTS_DIR"
-# Use rsync if available for a safer copy, fallback to cp -a
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete "$AGENTS_SRC/" "$AGENTS_DIR/"
-else
-  cp -a "$AGENTS_SRC/." "$AGENTS_DIR/"
-fi
+# Copy over the top; never delete. This directory also holds the user's own agents.
+cp -R "$AGENTS_SRC/." "$AGENTS_DIR/"
 
 # Update opencode.json to set default agent to "kai"
 mkdir -p "$CONFIG_DIR"

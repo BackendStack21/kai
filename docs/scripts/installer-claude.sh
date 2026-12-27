@@ -236,29 +236,21 @@ fi
 
 # Confirm overwrite unless --yes was provided
 if [ -d "$AGENTS_DIR" ] && [ "$AUTO_YES" = false ]; then
-  read -r -p "This will overwrite existing files in $AGENTS_DIR. Proceed? [y/N] " yn
+  read -r -p "This will overwrite Kai's files in $AGENTS_DIR (your own agents are kept). Proceed? [y/N] " yn
   if [[ ! "$yn" =~ ^[Yy]$ ]]; then
     die "Aborted by user."
   fi
 fi
 
-info "Copying agents from $AGENTS_SRC -> $AGENTS_DIR (existing files will be overwritten)"
+info "Copying agents from $AGENTS_SRC -> $AGENTS_DIR (Kai's files are overwritten, your own agents are kept)"
 mkdir -p "$AGENTS_DIR"
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete "$AGENTS_SRC/" "$AGENTS_DIR/"
-else
-  cp -a "$AGENTS_SRC/." "$AGENTS_DIR/"
-fi
+# Copy over the top; never delete. This directory also holds the user's own agents.
+cp -R "$AGENTS_SRC/." "$AGENTS_DIR/"
 
 echo "✅ Kai's Claude Code agents installed to: $AGENTS_DIR"
 echo
 echo "Restart Claude Code or start a new session, then invoke Kai with:"
 echo "  claude --agent kai        # session-wide"
 echo "  @agent-kai <task>         # per-task, without switching the whole session"
-echo
-echo "NOTE: Kai's orchestration requires subagents to spawn their own subagents,"
-echo "but Claude Code withholds the Agent tool from subagents by default."
-echo "Add this to the \"env\" block of ~/.claude/settings.json (see claude/README.md):"
-echo "  \"CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH\": \"2\""
 
 exit 0

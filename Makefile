@@ -1,46 +1,36 @@
-# Makefile for Kai project
-# Provides test targets to run integration tests
+# Kai: generated agents and tests. Run `make help` for the targets.
 
-.PHONY: test test-preflight test-main test-all lint-agents clean
+COMPOSE := $(shell if docker compose version >/dev/null 2>&1; then echo "docker compose"; \
+	elif command -v docker-compose >/dev/null 2>&1; then echo "docker-compose"; fi)
 
-test: test-preflight test-main
+.DEFAULT_GOAL := help
+.PHONY: help agents lint-agents test test-all test-preflight test-installers test-main clean
 
-test-main:
-	@echo "Running main integration tests..."
-	@bash -lc '\
-	if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then \
-	  docker compose up --build --abort-on-container-exit --exit-code-from tester; \
-	elif command -v docker-compose >/dev/null 2>&1; then \
-	  docker-compose up --build --abort-on-container-exit --exit-code-from tester; \
-	else \
-	  echo "Docker Compose not found. Install Docker Compose and try again."; exit 1; \
-	fi'
+help: ## Show this help
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  %-17s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-test-preflight: lint-agents
-	@echo "Running preflight checks..."
-	@bash -lc 'bash tests/check_executables.sh'
+agents: ## Generate agents/, claude/agents/, and gemini/ from src/
+	@python3 tools/build_agents.py
 
-lint-agents:
-	@echo "Linting agent definitions..."
-	@bash -lc 'bash tests/check_agents.sh'
-	@echo "Linting Gemini CLI agent definitions..."
-	@bash -lc 'bash tests/check_gemini_agents.sh'
-	@echo "Linting Claude Code agent definitions..."
-	@bash -lc 'bash tests/check_claude_agents.sh'
+lint-agents: ## Check that generated agents are current and valid
+	@python3 tools/build_agents.py --check
+	@bash tests/check_agents.sh
+	@bash tests/check_gemini_agents.sh
+	@bash tests/check_claude_agents.sh
 
-test-all: test-preflight test-main
-	@echo ""
-	@echo "==============================================="
-	@echo "All tests completed successfully!"
-	@echo "==============================================="
+test-preflight: lint-agents ## Lint agents and check installer permissions
+	@bash tests/check_executables.sh
 
-clean:
-	@echo "Stopping and removing test containers (if any)..."
-	@bash -lc '\
-	if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then \
-	  docker compose down --remove-orphans || true; \
-	elif command -v docker-compose >/dev/null 2>&1; then \
-	  docker-compose down --remove-orphans || true; \
-	else \
-	  true; \
-	fi'
+test-installers: ## Run all three installers in throwaway directories (no Docker)
+	@bash tests/check_installers.sh
+
+test-main: ## Run the OpenCode installer in a clean Debian container
+	@test -n "$(COMPOSE)" || { echo "[FAIL] Docker Compose not found"; exit 1; }
+	@$(COMPOSE) up --build --abort-on-container-exit --exit-code-from tester
+
+test: test-preflight test-installers test-main ## Run everything
+
+test-all: test ## Alias for test
+
+clean: ## Remove test containers
+	@test -z "$(COMPOSE)" || $(COMPOSE) down --remove-orphans

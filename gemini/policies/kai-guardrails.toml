@@ -1,0 +1,42 @@
+# Kai guardrails for Gemini CLI (optional).
+#
+# Turns the "Forbidden Commands" list in every Kai agent into hard denies.
+# Install: cp gemini/policies/kai-guardrails.toml ~/.gemini/policies/
+#
+# Gemini CLI checks the whole command line and each part of a compound command,
+# so these also catch `cd /tmp && sudo ...`. This is a safety net against
+# accidents, not a sandbox: a determined command can be rewritten to avoid it.
+#
+# Editing: Gemini CLI drops any regex that puts a quantifier after a group, such
+# as `(a+)?`, as a ReDoS risk. Write `(a+|)` instead.
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["sudo", "eval", "mkfs", "chmod -R 777"]
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: forbidden command."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = 'mkfs\.|dd\s.*\bif='
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: raw disk access."
+
+# Recursive rm on /, a top-level directory such as /etc, or anything under the
+# home directory. Deeper absolute paths, such as /tmp/build, are not blocked.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''rm\s+-(\S*[rR]\S*|\S+\s+-\S*[rR]\S*)\s+(.*\s|)["'\\]*(~|\$HOME|\$\{HOME\}|/[\s*"'\\;&|]|/[^/\s"'\\;&|]+/?[\s*"'\\;&|])'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: recursive delete of a root, top-level, or home directory."
+
+# Downloading a script straight into a shell.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(.*[\s;&|(]|)(curl|wget)\s.*\|\s*(sudo\s+|)(/\S*/|)(sh|bash|zsh|dash|ksh)[\s"\\;&|)]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."

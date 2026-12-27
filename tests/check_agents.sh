@@ -1,91 +1,47 @@
 #!/usr/bin/env bash
-# Validates the agent definition files in agents/ for consistency and security.
-# Single source of truth for the ecosystem version is README.md (**Version:** X.Y.Z).
+# Validates the OpenCode agent definitions in agents/.
 #
-# Checks, per agent file:
-#   1. Full dangerous-command deny list is present (10 entries).
-#   2. A `webfetch:` permission is explicitly declared.
-#   3. The footer version matches the ecosystem version.
-#   4. Any version in the H1 title matches the ecosystem version.
-#   5. A `## Limitations` section is present.
+# Per file: the checks in tests/lib.sh, plus
+#   1. Every forbidden command is a hard deny in permission.bash (unless the
+#      agent has no shell at all).
+#   2. Shells fed by a pipe are denied. OpenCode matches each side of a pipe
+#      separately, so "curl * | sh" on its own never matches.
+#   3. edit, task, webfetch, and websearch are declared explicitly.
+#   4. Only Kai is a primary agent and only Kai may call other agents.
+#   5. The deprecated `tools:` key is not used.
 set -euo pipefail
 IFS=$'\n\t'
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 AGENTS_DIR="$ROOT_DIR/agents"
-README="$ROOT_DIR/README.md"
-
-# Required deny-list entries (kept in sync with README §"Dangerous Command Deny List").
-DENY_ENTRIES=(
-  '"rm -rf /*": deny'
-  '"sudo *": deny'
-  '"eval *": deny'
-  '"mkfs*": deny'
-  '"dd if=*": deny'
-  '"chmod -R 777 *": deny'
-  '"curl * | sh": deny'
-  '"curl * | bash": deny'
-  '"wget * | sh": deny'
-  '"wget * | bash": deny'
-)
-
-if [ ! -d "$AGENTS_DIR" ]; then
-  echo "[FAIL] agents directory not found: $AGENTS_DIR"
-  exit 1
-fi
-
-EXPECTED_VERSION="$(grep -m1 -E '^\*\*Version:\*\*' "$README" | sed -E 's/[^0-9.]//g')"
-if [ -z "$EXPECTED_VERSION" ]; then
-  echo "[FAIL] could not read ecosystem version from $README"
-  exit 1
-fi
-echo "[INFO] Ecosystem version (from README): $EXPECTED_VERSION"
-
-errors=0
-fail() { echo "[FAIL] $1"; errors=$((errors + 1)); }
+# shellcheck source=tests/lib.sh
+. "$ROOT_DIR/tests/lib.sh"
 
 for f in "$AGENTS_DIR"/*.md; do
-  name="$(basename "$f")"
+  file="$(basename "$f")"
+  fm="$(frontmatter "$f")"
+  check_common "$f" "OpenCode"
 
-  # 1. Dangerous-command deny list
-  for entry in "${DENY_ENTRIES[@]}"; do
-    if ! grep -qF -- "$entry" "$f"; then
-      fail "$name: missing deny-list entry: $entry"
-    fi
+  if ! grep -qxF "  bash: deny" <<<"$fm"; then
+    for cmd in "${FORBIDDEN_COMMANDS[@]}" "sh" "bash" "sh -s*" "bash -s*"; do
+      grep -qxF -- "    \"$cmd\": deny" <<<"$fm" || fail "$file: not denied in permission.bash: $cmd"
+    done
+  fi
+
+  for key in edit task webfetch websearch; do
+    grep -qE "^  $key:" <<<"$fm" || fail "$file: permission.$key is not declared"
   done
 
-  # 2. webfetch declared
-  if ! grep -qE '^\s*webfetch:\s*(allow|deny)' "$f"; then
-    fail "$name: no explicit 'webfetch:' permission declared"
+  if [ "$file" = "kai.md" ]; then
+    grep -qx "mode: primary" <<<"$fm" || fail "$file: Kai must be 'mode: primary'"
+    grep -qx "  task: allow" <<<"$fm" || fail "$file: Kai needs 'task: allow' to delegate"
+    grep -qx "  question: allow" <<<"$fm" || fail "$file: Kai needs 'question: allow' (OpenCode denies it by default)"
+  else
+    grep -qx "mode: subagent" <<<"$fm" || fail "$file: must be 'mode: subagent'"
+    grep -qx "  task: deny" <<<"$fm" || fail "$file: only Kai may call other agents (need 'task: deny')"
   fi
 
-  # 3. Footer version (two accepted formats: '**Version:** X.Y.Z' or 'vX.Y.Z | Mode:')
-  footer_ver="$(grep -oE '^\*\*Version:\*\* [0-9]+\.[0-9]+\.[0-9]+' "$f" | head -1 | sed -E 's/[^0-9.]//g' || true)"
-  if [ -z "$footer_ver" ]; then
-    footer_ver="$(grep -oE '^v[0-9]+\.[0-9]+\.[0-9]+ \| Mode:' "$f" | head -1 | sed -E 's/[^0-9.]//g' || true)"
-  fi
-  if [ -z "$footer_ver" ]; then
-    fail "$name: no version footer found"
-  elif [ "$footer_ver" != "$EXPECTED_VERSION" ]; then
-    fail "$name: footer version $footer_ver != ecosystem $EXPECTED_VERSION"
-  fi
-
-  # 4. H1 title version (if present) must match
-  header_ver="$(grep -m1 -oE '^# .*v[0-9]+\.[0-9]+(\.[0-9]+)?' "$f" | grep -oE 'v[0-9]+\.[0-9]+(\.[0-9]+)?$' | sed 's/^v//' || true)"
-  if [ -n "$header_ver" ] && [ "$header_ver" != "$EXPECTED_VERSION" ]; then
-    fail "$name: H1 title version $header_ver != ecosystem $EXPECTED_VERSION"
-  fi
-
-  # 5. Limitations section
-  if ! grep -qE '^##.*[Ll]imitation' "$f"; then
-    fail "$name: missing '## Limitations' section"
-  fi
+  ! grep -qE '^(tools|maxSteps):' <<<"$fm" || fail "$file: uses a deprecated OpenCode key (tools, maxSteps)"
 done
 
-if [ "$errors" -gt 0 ]; then
-  echo ""
-  echo "[FAIL] Agent definition checks failed: $errors issue(s)."
-  exit 1
-fi
-
-echo "[PASS] All agent definitions are consistent ($(ls "$AGENTS_DIR"/*.md | wc -l | tr -d ' ') files)."
+finish "OpenCode"
