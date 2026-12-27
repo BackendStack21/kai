@@ -230,19 +230,16 @@ if [ "$BACKUP" = true ]; then
 fi
 
 if [ -d "$AGENTS_DIR" ] && [ "$AUTO_YES" = false ]; then
-  read -r -p "This will overwrite existing files in $AGENTS_DIR and $CONFIG_DIR/KAI.md. Proceed? [y/N] " yn
+  read -r -p "This will overwrite Kai's files in $AGENTS_DIR and $CONFIG_DIR/KAI.md (your own agents are kept). Proceed? [y/N] " yn
   if [[ ! "$yn" =~ ^[Yy]$ ]]; then
     die "Aborted by user."
   fi
 fi
 
-info "Copying agents from $GEMINI_SRC/agents -> $AGENTS_DIR (existing files will be overwritten)"
+info "Copying agents from $GEMINI_SRC/agents -> $AGENTS_DIR (Kai's files are overwritten, your own agents are kept)"
 mkdir -p "$AGENTS_DIR"
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete "$GEMINI_SRC/agents/" "$AGENTS_DIR/"
-else
-  cp -a "$GEMINI_SRC/agents/." "$AGENTS_DIR/"
-fi
+# Copy over the top; never delete. This directory also holds the user's own agents.
+cp -R "$GEMINI_SRC/agents/." "$AGENTS_DIR/"
 
 info "Installing $CONFIG_DIR/KAI.md"
 mkdir -p "$CONFIG_DIR"

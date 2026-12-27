@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Meet Kai — Your AI Engineering Co-Pilot (v1.2.2)</title>
+    <title>Meet Kai — Your AI Engineering Co-Pilot (v2.0.0)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1246,7 +1246,7 @@
               <div class="agent-icon" style="background: rgba(124, 109, 250, 0.15)">🗂️</div>
               <div>
                 <div class="agent-name">@engineering-team</div>
-                <div class="agent-desc">Pipeline orchestrator, requirements clarification</div>
+                <div class="agent-desc">Delivery brief, acceptance criteria, risks</div>
               </div>
             </div>
 
@@ -1270,7 +1270,7 @@
               <div class="agent-icon" style="background: rgba(251, 113, 133, 0.15)">🔍</div>
               <div>
                 <div class="agent-name">@reviewer</div>
-                <div class="agent-desc">Code review, security audit, grades A-F</div>
+                <div class="agent-desc">Real defects, each with a failure scenario</div>
               </div>
             </div>
 
@@ -1326,7 +1326,7 @@
               <div class="agent-icon" style="background: rgba(124, 109, 250, 0.15)">🔬</div>
               <div>
                 <div class="agent-name">@research</div>
-                <div class="agent-desc">Deep investigation, 20 source max, confidence scoring</div>
+                <div class="agent-desc">Open questions, answered with cited sources</div>
               </div>
             </div>
 
@@ -1334,7 +1334,7 @@
               <div class="agent-icon" style="background: rgba(96, 165, 250, 0.15)">🎯</div>
               <div>
                 <div class="agent-name">@fact-check</div>
-                <div class="agent-desc">Multi-source verification, confidence scores</div>
+                <div class="agent-desc">Primary sources, a verdict, and a confidence level</div>
               </div>
             </div>
 
@@ -1437,84 +1437,68 @@
                   <tr>
                     <th>You Say</th>
                     <th>Kai Routes To</th>
-                    <th>SLA</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>"How does X work in our codebase?"</td>
                     <td>@explorer</td>
-                    <td>&lt; 5 min</td>
                   </tr>
                   <tr>
                     <td>"Fix this typo / broken link"</td>
                     <td>@doc-fixer</td>
-                    <td>&lt; 5 min</td>
                   </tr>
                   <tr>
-                    <td>"Quick review of this change (&lt;100 LOC)"</td>
-                    <td>@quick-reviewer</td>
-                    <td>&lt; 5 min</td>
+                    <td>"Fix this small bug"</td>
+                    <td>@developer → @quick-reviewer</td>
                   </tr>
                   <tr>
                     <td>"Update dependencies"</td>
                     <td>@dependency-manager</td>
-                    <td>&lt; 10 min</td>
                   </tr>
                   <tr>
                     <td>"Build me a new feature"</td>
                     <td>@engineering-team → full pipeline</td>
-                    <td>&lt; 1 hr</td>
                   </tr>
                   <tr>
                     <td>"Investigate this topic / compare options"</td>
                     <td>@research</td>
-                    <td>variable</td>
                   </tr>
                   <tr>
                     <td>"Is this claim actually true?"</td>
                     <td>@fact-check</td>
-                    <td>&lt; 15 min</td>
                   </tr>
                   <tr>
                     <td>"Summarize this for leadership"</td>
                     <td>@executive-summarizer</td>
-                    <td>5–10 min</td>
                   </tr>
                   <tr>
                     <td>"What went wrong in that deploy?"</td>
                     <td>@postmortem</td>
-                    <td>&lt; 5 min</td>
                   </tr>
                   <tr>
                     <td>"What's our tech debt situation?"</td>
                     <td>@refactor-advisor</td>
-                    <td>&lt; 15 min</td>
                   </tr>
                   <tr>
                     <td>"Audit security vulnerabilities"</td>
                     <td>@security-auditor</td>
-                    <td>&lt; 10 min</td>
                   </tr>
                   <tr>
                     <td>"Optimize this slow endpoint"</td>
                     <td>@performance-optimizer</td>
-                    <td>&lt; 15 min</td>
                   </tr>
                   <tr>
                     <td>"Design this integration"</td>
                     <td>@integration-specialist</td>
-                    <td>&lt; 20 min</td>
                   </tr>
                   <tr>
                     <td>"Check accessibility compliance"</td>
                     <td>@accessibility-expert</td>
-                    <td>&lt; 10 min</td>
                   </tr>
                   <tr>
                     <td>"Create a ticket", "spec this out"</td>
                     <td>@jira-writer</td>
-                    <td>&lt; 15 min</td>
                   </tr>
                 </tbody>
               </table>
@@ -1561,7 +1545,7 @@
                 <div class="phase-box">
                   <span class="phase-num">PHASE 1</span>
                   <span class="phase-icon">🗂️</span>
-                  Engineering<br />Team
+                  Engineering<br />Brief
                 </div>
               </div>
 
@@ -1680,8 +1664,7 @@
                 Phase 7 — Conditional
               </div>
               <p style="font-size: 0.8rem">
-                @postmortem triggers only on failures/retries. @refactor-advisor runs opportunistically if not run
-                recently.
+                @postmortem triggers only on failures/retries. @refactor-advisor runs when you ask about code health.
               </p>
             </div>
             <div class="card" style="padding: 16px 18px">
@@ -1726,7 +1709,7 @@
             </div>
             <div class="gate">
               <span class="gate-icon">📋</span><span class="gate-name">Requirements</span
-              ><span class="gate-desc">Zero ambiguity — all acceptance criteria documented</span
+              ><span class="gate-desc">Every acceptance criterion can be verified</span
               ><span class="badge badge-green">Always</span>
             </div>
             <div class="gate">
@@ -1741,17 +1724,17 @@
             </div>
             <div class="gate">
               <span class="gate-icon">🔍</span><span class="gate-name">Review</span
-              ><span class="gate-desc">Zero CRITICAL issues, security score ≥ B, approved</span
+              ><span class="gate-desc">No open CRITICAL or HIGH findings</span
               ><span class="badge badge-red">Blocking</span>
             </div>
             <div class="gate">
               <span class="gate-icon">🧪</span><span class="gate-name">Testing</span
-              ><span class="gate-desc">100% pass rate, ≥ 80% coverage — no negotiation</span
+              ><span class="gate-desc">All relevant tests pass, every criterion covered</span
               ><span class="badge badge-red">Blocking</span>
             </div>
             <div class="gate">
               <span class="gate-icon">📚</span><span class="gate-name">Documentation</span
-              ><span class="gate-desc">Complete, accurate, all examples runnable</span
+              ><span class="gate-desc">No stale references, breaking changes documented</span
               ><span class="badge badge-amber">Required</span>
             </div>
             <div class="gate">
@@ -2070,11 +2053,11 @@ AI: "You're right, I apologize. Also you're right. So right."</span></div>
                 <!-- prettier-ignore -->
                 <div class="terminal-body" style="font-size:0.78rem;white-space:pre-wrap;word-break:break-word;"><span class="t-success">You: "Why is prod down?"
 Kai: "DB connection pool exhausted. Line 87, auth.ts.
-     Fix incoming — ETA 90 seconds."</span>
+     Fix is up, tests pass. Deploy it?"</span>
 
 <span class="t-success">You: "Review this PR"
 Kai: "SQL injection on line 34. Hardcoded secret line 61.
-     N+1 query in the loop. Grade: D. Here's the fix."</span>
+     N+1 query in the loop. Changes required. Fixes attached."</span>
 
 <span class="t-success">You: "Is this approach correct?"
 Kai: "No. It'll work until 500 concurrent users, then it won't.
@@ -2141,8 +2124,8 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
 
           <div class="grid-3" style="width: 100%">
             <div class="stat-box">
-              <div class="stat-num">&lt;5m</div>
-              <div class="stat-label">Fast-Track Requests</div>
+              <div class="stat-num">3</div>
+              <div class="stat-label">Platforms, One Source</div>
             </div>
             <div class="stat-box">
               <div class="stat-num">80%</div>
@@ -2185,16 +2168,16 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
               <div class="terminal-dot td-red"></div>
               <div class="terminal-dot td-yellow"></div>
               <div class="terminal-dot td-green"></div>
-              <div class="terminal-title">terminal — kai v1.2.2 installer</div>
+              <div class="terminal-title">terminal — kai v2.0.0 installer</div>
             </div>
             <!-- prettier-ignore -->
             <div class="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">curl -fsSL https://kai.21no.de/scripts/installer.sh | bash -s -- latest --yes</span>
 <span class="t-out">[INFO] Querying GitHub API for latest release...</span>
-<span class="t-out">[INFO] Latest release: v1.2.2</span>
-<span class="t-out">[INFO] Attempting to download kai-1.2.2.zip from BackendStack21/kai releases...</span>
-<span class="t-out">[INFO]   trying: https://github.com/BackendStack21/kai/releases/download/v1.2.2/kai-v1.2.2.zip</span>
+<span class="t-out">[INFO] Latest release: v2.0.0</span>
+<span class="t-out">[INFO] Attempting to download kai-2.0.0.zip from BackendStack21/kai releases...</span>
+<span class="t-out">[INFO]   trying: https://github.com/BackendStack21/kai/releases/download/v2.0.0/kai-v2.0.0.zip</span>
 <span class="t-out">100  110k  100  110k    0     0   222k      0 --:--:-- --:--:-- --:--:--  222k</span>
-<span class="t-out">[INFO] Downloaded: kai-v1.2.2.zip</span>
+<span class="t-out">[INFO] Downloaded: kai-v2.0.0.zip</span>
 <span class="t-out">[INFO] Copying agents → /Users/you/.config/opencode/agents</span>
 <span class="t-out">[INFO] Updating opencode.json → setting default agent to 'kai'</span>
 <span class="t-success">✅ Kai agents installed to: ~/.config/opencode/agents</span>

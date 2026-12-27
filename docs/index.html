@@ -6,7 +6,7 @@
     <title>Kai - The Universal Brain for AI Coding Agents</title>
     <meta
       name="description"
-      content="Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory."
+      content="One orchestrator and 21 specialist agents for OpenCode, Gemini CLI, and Claude Code. Kai plans, builds, reviews, and tests your change, and shows the evidence."
     />
     <meta
       name="keywords"
@@ -22,7 +22,7 @@
     <meta property="og:title" content="Kai - The Universal Brain for AI Coding Agents" />
     <meta
       property="og:description"
-      content="Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory."
+      content="One orchestrator and 21 specialist agents for OpenCode, Gemini CLI, and Claude Code. Kai plans, builds, reviews, and tests your change, and shows the evidence."
     />
     <meta property="og:image" content="https://kai.21no.de/assets/hero-image.png" />
     <meta property="og:site_name" content="Kai" />
@@ -33,7 +33,7 @@
     <meta property="twitter:title" content="Kai - The Universal Brain for AI Coding Agents" />
     <meta
       property="twitter:description"
-      content="Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory."
+      content="One orchestrator and 21 specialist agents for OpenCode, Gemini CLI, and Claude Code. Kai plans, builds, reviews, and tests your change, and shows the evidence."
     />
     <meta property="twitter:image" content="https://kai.21no.de/assets/hero-image.png" />
     <meta property="twitter:creator" content="@21node" />
@@ -66,7 +66,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Kai",
-        "description": "Autonomous AI orchestration for OpenCode, Gemini CLI, and Claude Code. Single entry point for intelligent multi-agent pipelines with persistent project memory.",
+        "description": "One orchestrator and 21 specialist agents for OpenCode, Gemini CLI, and Claude Code. Kai plans, builds, reviews, and tests your change, and shows the evidence.",
         "url": "https://kai.21no.de/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Cross-platform",
@@ -83,12 +83,11 @@
         "featureList": [
           "Intelligent Routing",
           "Parallel Execution",
-          "Security First",
-          "Quality Gates",
+          "Evidence-Based Quality Gates",
+          "Least-Privilege Agents",
           "Project Memory",
-          "Deterministic Output",
-          "Quality Assurance",
-          "Specialized Research"
+          "Dangerous Command Guardrails",
+          "Cited Research"
         ]
       }
     </script>
@@ -227,6 +226,27 @@
         background: var(--accent-subtle);
       }
 
+      /* Lanes */
+      .lanes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .step .lane-flow {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        margin-bottom: 0;
+      }
+      .upgrade-note {
+        margin: 24px auto 0;
+        max-width: 640px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+
       /* CTA banner */
       .cta {
         text-align: center;
@@ -292,6 +312,7 @@
           <a href="#features">Features</a>
           <a href="#install">Install</a>
           <a href="#architecture">How It Works</a>
+          <a href="#whats-new">What's New</a>
           <a class="nav-cta" href="https://github.com/BackendStack21/kai" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -300,11 +321,11 @@
     <!-- Hero -->
     <header class="hero">
       <div class="container">
-        <div class="hero-badge"><span class="dot"></span> Accelerating innovation</div>
+        <div class="hero-badge"><span class="dot"></span> Kai 2.0: rebuilt agents, one source</div>
         <h1>The Universal Brain for <span class="accent">AI Coding Agents</span></h1>
         <p>
-          Multi-agent orchestration for OpenCode, Gemini CLI, and Claude Code. A single entry point for intelligent
-          pipelines with persistent project memory — analyze, route, and execute automatically.
+          One orchestrator, 21 specialists, for OpenCode, Gemini CLI, and Claude Code. Tell Kai what you need. It plans
+          the work, runs the right agents, and shows you the evidence before calling it done.
         </p>
         <div class="hero-actions">
           <a href="#install" class="btn btn-primary">Get Started →</a>
@@ -314,7 +335,7 @@
         </div>
         <div class="hero-stats">
           <div class="stat"><span class="num">21</span> specialized agents</div>
-          <div class="stat"><span class="num">&lt;10m</span> fast-track tasks</div>
+          <div class="stat"><span class="num">3</span> platforms, one source</div>
           <div class="stat"><span class="num">MIT</span> open source</div>
         </div>
 
@@ -326,17 +347,16 @@
             <span class="title">kai — opencode</span>
           </div>
           <div class="terminal">
-            <div class="line"><span class="t-prompt">$</span><span>opencode "add rate limiting to the API"</span></div>
-            <div class="line"><span class="t-dim">› analyzing intent &amp; routing…</span></div>
-            <div class="line"><span class="t-accent">→ engineering pipeline</span></div>
-            <div class="line"><span class="t-dim">  @architect</span><span class="t-green">✓ designed</span></div>
-            <div class="line"><span class="t-dim">  @developer</span><span class="t-green">✓ implemented</span></div>
-            <div class="line">
-              <span class="t-dim">  @reviewer @tester @docs</span><span class="t-purple">∥ parallel</span>
-            </div>
-            <div class="line"><span class="t-dim">  @devops</span><span class="t-green">✓ verified</span></div>
-            <div class="line"><span class="t-green">✓ done</span><span class="t-dim">— quality gates passed</span></div>
-            <div class="line"><span class="t-prompt">$</span><span class="cursor"></span></div>
+            <div class="line"><span class="t-prompt">$</span><span>opencode</span></div>
+            <div class="line"><span class="t-prompt">&gt;</span><span>add rate limiting to the API</span></div>
+            <div class="line"><span class="t-accent">→ full lane</span><span class="t-dim">new behavior on a public API</span></div>
+            <div class="line"><span class="t-dim">  @engineering-team</span><span class="t-green">✓ 4 acceptance criteria</span></div>
+            <div class="line"><span class="t-dim">  @architect</span><span class="t-green">✓ design, 1 decision recorded</span></div>
+            <div class="line"><span class="t-dim">  @developer</span><span class="t-green">✓ build and lint pass</span></div>
+            <div class="line"><span class="t-dim">  @reviewer @tester @docs</span><span class="t-purple">∥ in parallel</span></div>
+            <div class="line"><span class="t-green">✓ done</span><span class="t-dim">4/4 criteria met, npm test: 128 passed</span></div>
+            <div class="line"><span class="t-dim">  not run: load test (no staging environment)</span></div>
+            <div class="line"><span class="t-prompt">&gt;</span><span class="cursor"></span></div>
           </div>
         </div>
       </div>
@@ -348,7 +368,7 @@
         <div class="section-head">
           <div class="section-label">Quick Start</div>
           <h2>Get Running in Seconds</h2>
-          <p class="lead">Install Kai agents into OpenCode, Gemini CLI, or Claude Code with one command. No separate CLI needed.</p>
+          <p class="lead">Install Kai agents into OpenCode, Gemini CLI, or Claude Code with one command. Your own agents and settings stay in place.</p>
         </div>
 
         <div class="steps">
@@ -376,9 +396,12 @@
           <div class="step">
             <span class="step-num">02 — Verify</span>
             <h3>Check Installation</h3>
-            <p>Confirm your platform's CLI is installed and Kai agent definitions are loaded.</p>
+            <p>
+              Look for <code>kai</code> in the list. In Claude Code, type <code>@agent-kai</code>; in Gemini CLI, run
+              <code>/memory show</code>.
+            </p>
             <div class="step-code">
-              <code id="code2">opencode --version</code>
+              <code id="code2">opencode agent list</code>
               <button class="copy-btn" onclick="copyText('code2')">Copy</button>
             </div>
           </div>
@@ -387,8 +410,8 @@
             <span class="step-num">03 — Execute</span>
             <h3>Start Using Kai</h3>
             <p>
-              Run your platform's CLI with any task. Kai analyzes, routes, and orchestrates automatically. On Claude
-              Code, summon Kai with <code>claude --agent kai</code> or an <code>@agent-kai</code> mention.
+              Start your CLI and describe the task in plain words. On Claude Code, start with
+              <code>claude --agent kai</code>, or mention <code>@agent-kai</code> for a single task.
             </p>
             <div class="step-code">
               <code id="code3">opencode</code>
@@ -404,45 +427,42 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">Core Capabilities</div>
-          <h2>Built for Autonomous Execution</h2>
+          <h2>Done Means Proven</h2>
           <p class="lead">
-            Kai operates through OpenCode, Gemini CLI, and Claude Code, orchestrating specialized agents and enforcing
-            quality gates across all workflows.
+            An agent saying "all tests pass" is a claim. Kai asks for the command and its output.
           </p>
         </div>
 
         <div class="features-grid">
           <div class="card">
             <div class="card-icon accent">🧠</div>
-            <h3>Intelligent Routing</h3>
+            <h3>Routing That Fits</h3>
             <p>
-              Analyzes intent and automatically routes to the right specialist agents — from quick fixes to complex
-              engineering pipelines.
+              A typo goes to one agent, a small fix to two, a new feature through the full pipeline. You never pick an agent yourself.
             </p>
           </div>
 
           <div class="card">
             <div class="card-icon purple">⚡</div>
-            <h3>Parallel Execution</h3>
+            <h3>Parallel Checks</h3>
             <p>
-              Runs @reviewer, @tester, and @docs simultaneously after implementation. Maximum efficiency, minimal wait
-              time.
+              @reviewer, @tester, and @docs work at the same time once the code is written. Kai merges their findings into one list.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon green">🔒</div>
-            <h3>Security First</h3>
+            <div class="card-icon green">📊</div>
+            <h3>Evidence-Based Gates</h3>
             <p>
-              Enforced deny-lists for dangerous commands. Filesystem boundaries prevent accidental system modifications.
+              Every check is reported with its command and result. One that didn't run says so, and never counts as a pass.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon accent">📊</div>
-            <h3>Quality Gates</h3>
+            <div class="card-icon accent">🔒</div>
+            <h3>Least Privilege</h3>
             <p>
-              Strict validation at every phase: code quality, test coverage, security scans, and documentation checks.
+              Reviewers and auditors have no edit tools. Research agents, which read untrusted web pages, have no shell.
             </p>
           </div>
 
@@ -450,15 +470,15 @@
             <div class="card-icon purple">💾</div>
             <h3>Project Memory</h3>
             <p>
-              Persistent .kai/ directory stores conventions, decisions, and failure patterns. Never rediscover context.
+              A <code>.kai/</code> directory keeps conventions, decisions, and lessons from past failures. Commit it to share with your team.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon green">🎯</div>
-            <h3>Deterministic Output</h3>
+            <div class="card-icon green">✋</div>
+            <h3>You Stay in Charge</h3>
             <p>
-              Temperature strategy ensures precision. Specialists locked at 0.1 for consistent, predictable results.
+              Kai asks before it pushes, deploys, publishes, or deletes. After repeated failures it stops and gives you options.
             </p>
           </div>
         </div>
@@ -470,50 +490,114 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">How It Works</div>
-          <h2>Single Brain, Multiple Specialists</h2>
+          <h2>One Brain, Two Lanes</h2>
           <p class="lead">
-            Kai analyzes your request and orchestrates the right specialists. You focus on what to build, Kai handles
-            how.
+            Kai calls every specialist itself and checks what comes back. Agents with nothing to do are skipped.
+          </p>
+        </div>
+
+        <div class="lanes">
+          <div class="step">
+            <span class="step-num">Light lane</span>
+            <h3>Small, well-specified changes</h3>
+            <p class="lane-flow">@developer → @quick-reviewer</p>
+          </div>
+          <div class="step">
+            <span class="step-num">Full lane</span>
+            <h3>Features, refactors, anything risky</h3>
+            <p class="lane-flow">
+              @engineering-team → @architect → @developer → (@reviewer + @tester + @docs) → @devops
+            </p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="card">
+            <h3>Pipeline</h3>
+            <p>
+              @engineering-team, @architect, @developer, @reviewer, @tester, @docs, and @devops take a feature from brief to release.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Quality</h3>
+            <p>
+              @security-auditor, @performance-optimizer, @integration-specialist, and @accessibility-expert join when the work calls for them.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Fast-Track</h3>
+            <p>
+              @explorer, @doc-fixer, @quick-reviewer, and @dependency-manager handle quick questions and small jobs.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Research</h3>
+            <p>
+              @research answers open questions with cited sources. @fact-check tests one claim and gives a verdict.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Learning</h3>
+            <p>
+              @postmortem turns a failure into a rule that prevents the next one. @refactor-advisor ranks technical debt by what it costs you.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Utility</h3>
+            <p>
+              @jira-writer writes implementation-ready tickets as Markdown files. @executive-summarizer turns a report into one page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's new -->
+    <section id="whats-new" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">What's New in 2.0</div>
+          <h2>Less Text, More Truth</h2>
+          <p class="lead">
+            All 22 agent definitions, Kai included, were rewritten, and every platform is now generated from a single source.
           </p>
         </div>
 
         <div class="features-grid">
           <div class="card">
-            <h3>Fast-Track Team</h3>
-            <p>@explorer, @doc-fixer, @quick-reviewer, @dependency-manager. Target: &lt;10 minutes.</p>
-          </div>
-
-          <div class="card">
-            <h3>Research Team</h3>
-            <p>@research for deep investigation, @fact-check for verification. Variable duration based on scope.</p>
-          </div>
-
-          <div class="card">
-            <h3>Engineering Pipeline</h3>
-            <p>@architect → @developer → (@reviewer + @tester + @docs in parallel) → @devops.</p>
-          </div>
-
-          <div class="card">
-            <h3>Learning Team</h3>
-            <p>@postmortem for failure analysis, @refactor-advisor for tech debt detection and health scoring.</p>
-          </div>
-
-          <div class="card">
-            <h3>Quality Team</h3>
+            <div class="card-icon accent">✍️</div>
+            <h3>Rewritten Agents</h3>
             <p>
-              @security-auditor, @performance-optimizer, @integration-specialist, @accessibility-expert. Rigorous
-              quality assurance at every phase.
+              Less than half the text. No made-up durations or quality scores, and a clear point at which each agent stops.
             </p>
           </div>
 
           <div class="card">
-            <h3>Utility Team</h3>
+            <div class="card-icon purple">🧩</div>
+            <h3>One Source</h3>
             <p>
-              @executive-summarizer, @jira-writer. Concise briefings for leadership and stakeholders; automated Jira
-              ticket creation and updates.
+              Edit an agent once and generate it for all three platforms. CI rejects versions that drift apart.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon green">🛡️</div>
+            <h3>Tested Guardrails</h3>
+            <p>
+              Rules against dangerous commands are now tested by what they decide, not by whether they are present.
             </p>
           </div>
         </div>
+        <p class="upgrade-note">
+          <strong>Upgrading from 1.x?</strong> Older installers could delete agents of your own from the shared agents
+          folder. Version 2.0 keeps them. See the
+          <a href="https://github.com/BackendStack21/kai#upgrading-from-1x" target="_blank" rel="noopener">upgrade notes</a>.
+        </p>
       </div>
     </section>
 
@@ -522,68 +606,62 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">Three Platforms, One Brain</div>
-          <h2>Leverage the Entire Ecosystem</h2>
+          <h2>Use the CLI You Already Have</h2>
           <p class="lead">
-            Kai isn't just another tool. It's a complete orchestration layer that runs on
+            The same agents run on
             <a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a>,
             <a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener">Gemini CLI</a>, and
-            <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> — giving you instant
-            access to specialized agents, persistent memory, and extensible workflows.
+            <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>, and share one project
+            memory.
           </p>
         </div>
 
         <div class="features-grid">
           <div class="card">
-            <div class="card-icon accent">🔌</div>
-            <h3>Drop-in Integration</h3>
+            <div class="card-icon accent">⌨️</div>
+            <h3>OpenCode</h3>
             <p>
-              Install once, use everywhere. Kai integrates seamlessly with your preferred AI coding platform. No
-              configuration hell, no breaking changes.
+              Kai becomes your default agent. Command and file limits come built into each agent's permissions.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon purple">🚀</div>
-            <h3>Instant Productivity</h3>
+            <div class="card-icon purple">💎</div>
+            <h3>Gemini CLI</h3>
             <p>
-              21 specialized agents ready to work. From quick fixes to complex engineering pipelines, everything is
-              orchestrated automatically.
+              Kai becomes your default persona. An optional policy file turns the command rules into hard blocks.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon green">🧩</div>
-            <h3>Extensible by Design</h3>
+            <div class="card-icon green">🤖</div>
+            <h3>Claude Code</h3>
             <p>
-              Portable across OpenCode, Gemini CLI, and Claude Code. Add your own agents, customize workflows, and
-              extend capabilities without forking.
+              Kai waits until you call it. Optional settings turn the command rules into hard blocks.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon accent">💡</div>
-            <h3>Smart Context</h3>
+            <div class="card-icon accent">📄</div>
+            <h3>Plain Markdown</h3>
             <p>
-              Persistent .kai/ memory stores conventions, decisions, and patterns. Your projects get smarter with every
-              run.
+              Agents are text files in your config directory. Read them, change them, or remove them whenever you like.
             </p>
           </div>
 
           <div class="card">
-            <div class="card-icon purple">⚙️</div>
-            <h3>Zero Lock-in</h3>
+            <div class="card-icon purple">🔧</div>
+            <h3>Add Your Own</h3>
             <p>
-              Standard Markdown agent definitions per platform. No proprietary formats, no vendor lock-in. Switch,
-              modify, or remove anytime.
+              A documented source format and a generator with no dependencies beyond Python 3.
             </p>
           </div>
 
           <div class="card">
             <div class="card-icon green">🌐</div>
-            <h3>Community Driven</h3>
+            <h3>Open Source</h3>
             <p>
-              Open source, MIT licensed. Contribute agents, share workflows, and build on a foundation that grows with
-              the community.
+              MIT licensed. Issues, agents, and ideas are welcome on GitHub.
             </p>
           </div>
         </div>
@@ -596,8 +674,8 @@
         <div class="cta">
           <h2>Use Kai once. <span class="accent">You'll never go back.</span></h2>
           <p>
-            From day one, Kai transforms how you work. No learning curve. No setup friction. Just intelligent
-            orchestration that feels like magic.
+            One command to install, plain language to use, and an honest answer about what was and wasn't tested. Dry humor
+            included.
           </p>
         </div>
       </div>

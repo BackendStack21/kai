@@ -1,0 +1,5 @@
+# Generated from src/ by tools/build_agents.py; collapsed in GitHub diffs.
+agents/*.md         linguist-generated=true
+claude/agents/*.md  linguist-generated=true
+gemini/agents/*.md  linguist-generated=true
+gemini/KAI.md       linguist-generated=true

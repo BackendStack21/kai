@@ -1,0 +1,75 @@
+# Kai guardrails for Gemini CLI (optional).
+#
+# Turns the "Forbidden Commands" list in every Kai agent into hard denies.
+# Install: cp gemini/policies/kai-guardrails.toml ~/.gemini/policies/
+#
+# Gemini CLI checks the whole command line and each part of a compound command,
+# so these also catch `cd /tmp && sudo ...`. This is a safety net against
+# accidents, not a sandbox: a determined command can be rewritten to avoid it.
+#
+# Editing: Gemini CLI drops any regex that puts a quantifier after a group, such
+# as `(a+)?`, as a ReDoS risk. Write `(a+|)` instead.
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["sudo", "eval", "mkfs"]
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: forbidden command."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '(mkfs\.|dd\s.*\bif=)'
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: raw disk access."
+
+# Recursive rm on /, a top-level directory, a user's home directory, anything
+# written as ~ or $HOME, or anything inside a system directory. Other absolute
+# paths, such as /tmp/build or /home/me/app/dist, are not blocked. The match
+# stops at ; & | so that `rm -rf build && cd /app` is fine.
+# First the usual order, then the flag after the path.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(\S*/|)rm\s+([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\s+([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)["'\\]*(~|\$HOME|\$\{HOME\}|/[\s*"'\\;&|)`]|/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(home|Users|usr)/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(usr/|)(bin|sbin|lib|lib32|lib64|boot|dev|etc|proc|sys|System|Library)/)'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: recursive delete of a system or home directory."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(\S*/|)rm\s+([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)["'\\]*(~|\$HOME|\$\{HOME\}|/[\s*"'\\;&|)`]|/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(home|Users|usr)/[^/\s*"'\\;&|)`]+/?[\s*"'\\;&|)`]|/(usr/|)(bin|sbin|lib|lib32|lib64|boot|dev|etc|proc|sys|System|Library)/)([^;&|\\]*\s|[^;&|\\]*\\"[^;&|\\]*\\"[^;&|\\]*\s|)(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)[\s*"'\\;&|)`]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: recursive delete of a system or home directory."
+
+# World-writable trees, with the flag before or after the mode.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''chmod\s+([^;&|\\]*\s|)((-[a-zA-Z]*R[a-zA-Z]*|--recursive)\s+([^;&|\\]*\s|)0?777|0?777\s+([^;&|\\]*\s|)(-[a-zA-Z]*R[a-zA-Z]*|--recursive))[\s"\\;&|)]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: world-writable directory tree."
+
+# Running a downloaded script unread: piped into a shell (but not `|| bash x`),
+# passed as `bash -c "$(curl ...)"`, or as `bash <(curl ...)`.
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(.*([;&|(]|\\n)\s*|)(curl|wget)\s([^;&]*|[^;&"']*["'][^"']*["'][^;&]*|[^;&]*>&[^;&]*)[^|;&]\|\s*(sudo\s+|)(/\S*/|)(sh|bash|zsh|dash|ksh)[\s"\\;&|)]'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''(/\S*/|)(sh|bash|zsh|dash|ksh)\s+-[a-z]*c\s+["'\\]*(\$\(|`)\s*(curl|wget)\s'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."
+
+[[rule]]
+toolName = "run_shell_command"
+commandRegex = '''((/\S*/|)(sh|bash|zsh|dash|ksh)|source|\.)\s+([^;&|]*\s|)<\(\s*(curl|wget)\s'''
+decision = "deny"
+priority = 990
+denyMessage = "Blocked by Kai guardrails: download the script, read it, then run it."

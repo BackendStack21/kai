@@ -325,64 +325,56 @@ fi
 
 # Confirm overwrite unless --yes was provided
 if [ -d "$AGENTS_DIR" ] && [ "$AUTO_YES" = false ]; then
-  read -r -p "This will overwrite existing files in $AGENTS_DIR. Proceed? [y/N] " yn
+  read -r -p "This will overwrite Kai's files in $AGENTS_DIR (your own agents are kept). Proceed? [y/N] " yn
   if [[ ! "$yn" =~ ^[Yy]$ ]]; then
     die "Aborted by user."
   fi
 fi
 
-info "Copying agents from $AGENTS_SRC -> $AGENTS_DIR (existing files will be overwritten)"
+info "Copying agents from $AGENTS_SRC -> $AGENTS_DIR (Kai's files are overwritten, your own agents are kept)"
 mkdir -p "$AGENTS_DIR"
-# Use rsync if available for a safer copy, fallback to cp -a
-if command -v rsync >/dev/null 2>&1; then
-  rsync -a --delete "$AGENTS_SRC/" "$AGENTS_DIR/"
-else
-  cp -a "$AGENTS_SRC/." "$AGENTS_DIR/"
-fi
+# Copy over the top; never delete. This directory also holds the user's own agents.
+cp -R "$AGENTS_SRC/." "$AGENTS_DIR/"
 
-# Update opencode.json to set default agent to "kai"
-mkdir -p "$CONFIG_DIR"
-if [[ -f "$OPENCODE_JSON" ]]; then
-  info "Updating existing $OPENCODE_JSON to set default agent to 'kai'"
-  if [ "$DRY_RUN" = true ]; then
-    info "DRY-RUN: Would update $OPENCODE_JSON to set default agent to 'kai'"
+# Update opencode.json to set default agent to "kai". OpenCode accepts comments
+# in this file, but jq and Python don't: if it can't be parsed, leave it alone.
+set_default_agent() { # prints the updated JSON; fails if the file isn't plain JSON
+  if command -v jq >/dev/null 2>&1; then
+    jq -e 'if type == "object" then .default_agent = "kai" else error("not an object") end' "$1"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as f:
+    data = json.load(f)
+data["default_agent"] = "kai"
+json.dump(data, sys.stdout, indent=2, ensure_ascii=False)
+print()' "$1"
   else
-    if command -v jq >/dev/null 2>&1; then
-      tmpf="$(mktemp)"
-      jq '.default_agent = "kai"' "$OPENCODE_JSON" > "$tmpf" && mv "$tmpf" "$OPENCODE_JSON"
-    else
-      python3 - <<PY
-import json,sys
-path = "$OPENCODE_JSON"
-try:
-    with open(path) as f:
-        data = json.load(f)
-except Exception:
-    data = {}
-data['default_agent'] = 'kai'
-with open(path+'.tmp','w') as f:
-    json.dump(data,f,indent=2)
-import os
-os.replace(path+'.tmp', path)
-print('Wrote', path)
-PY
-    fi
+    return 1
+  fi
+}
+
+DEFAULT_AGENT_SET=true
+if [[ -f "$OPENCODE_JSON" ]]; then
+  if updated_json="$(set_default_agent "$OPENCODE_JSON" 2>/dev/null)" && [ -n "$updated_json" ]; then
+    info "Updating existing $OPENCODE_JSON to set default agent to 'kai'"
+    # Write in place, so that permissions and symlinks are kept
+    printf '%s\n' "$updated_json" > "$OPENCODE_JSON"
+  else
+    DEFAULT_AGENT_SET=false
   fi
 else
-  if [ "$DRY_RUN" = true ]; then
-    info "DRY-RUN: Would create $OPENCODE_JSON with default agent 'kai'"
-  else
-    info "Creating $OPENCODE_JSON with default agent 'kai'"
-    cat > "$OPENCODE_JSON" <<JSON
-{
-  "default_agent": "kai"
-}
-JSON
-  fi
+  info "Creating $OPENCODE_JSON with default agent 'kai'"
+  printf '{\n  "default_agent": "kai"\n}\n' > "$OPENCODE_JSON"
 fi
 
 # Done
 echo "✅ Kai agents installed to: $AGENTS_DIR"
-echo "✅ Default agent set to 'kai' in: $OPENCODE_JSON"
+if [ "$DEFAULT_AGENT_SET" = true ]; then
+  echo "✅ Default agent set to 'kai' in: $OPENCODE_JSON"
+else
+  warn "Could not edit $OPENCODE_JSON (it may contain comments), so it was left unchanged."
+  warn "To make Kai the default agent, add this line to it:  \"default_agent\": \"kai\","
+fi
 
 exit 0
