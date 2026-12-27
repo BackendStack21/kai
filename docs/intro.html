@@ -1270,7 +1270,7 @@
               <div class="agent-icon" style="background: rgba(251, 113, 133, 0.15)">🔍</div>
               <div>
                 <div class="agent-name">@reviewer</div>
-                <div class="agent-desc">Code review, security audit, grades A-F</div>
+                <div class="agent-desc">Real defects, each with a failure scenario</div>
               </div>
             </div>
 
@@ -1326,7 +1326,7 @@
               <div class="agent-icon" style="background: rgba(124, 109, 250, 0.15)">🔬</div>
               <div>
                 <div class="agent-name">@research</div>
-                <div class="agent-desc">Deep investigation, 20 source max, confidence scoring</div>
+                <div class="agent-desc">Open questions, answered with cited sources</div>
               </div>
             </div>
 
@@ -1334,7 +1334,7 @@
               <div class="agent-icon" style="background: rgba(96, 165, 250, 0.15)">🎯</div>
               <div>
                 <div class="agent-name">@fact-check</div>
-                <div class="agent-desc">Multi-source verification, confidence scores</div>
+                <div class="agent-desc">Primary sources, a verdict, and a confidence level</div>
               </div>
             </div>
 
@@ -1709,7 +1709,7 @@
             </div>
             <div class="gate">
               <span class="gate-icon">📋</span><span class="gate-name">Requirements</span
-              ><span class="gate-desc">Zero ambiguity — all acceptance criteria documented</span
+              ><span class="gate-desc">Every acceptance criterion can be verified</span
               ><span class="badge badge-green">Always</span>
             </div>
             <div class="gate">
@@ -1724,17 +1724,17 @@
             </div>
             <div class="gate">
               <span class="gate-icon">🔍</span><span class="gate-name">Review</span
-              ><span class="gate-desc">Zero CRITICAL issues, security score ≥ B, approved</span
+              ><span class="gate-desc">No open CRITICAL or HIGH findings</span
               ><span class="badge badge-red">Blocking</span>
             </div>
             <div class="gate">
               <span class="gate-icon">🧪</span><span class="gate-name">Testing</span
-              ><span class="gate-desc">100% pass rate, ≥ 80% coverage — no negotiation</span
+              ><span class="gate-desc">All relevant tests pass, every criterion covered</span
               ><span class="badge badge-red">Blocking</span>
             </div>
             <div class="gate">
               <span class="gate-icon">📚</span><span class="gate-name">Documentation</span
-              ><span class="gate-desc">Complete, accurate, all examples runnable</span
+              ><span class="gate-desc">No stale references, breaking changes documented</span
               ><span class="badge badge-amber">Required</span>
             </div>
             <div class="gate">
@@ -2053,11 +2053,11 @@ AI: "You're right, I apologize. Also you're right. So right."</span></div>
                 <!-- prettier-ignore -->
                 <div class="terminal-body" style="font-size:0.78rem;white-space:pre-wrap;word-break:break-word;"><span class="t-success">You: "Why is prod down?"
 Kai: "DB connection pool exhausted. Line 87, auth.ts.
-     Fix incoming — ETA 90 seconds."</span>
+     Fix is up, tests pass. Deploy it?"</span>
 
 <span class="t-success">You: "Review this PR"
 Kai: "SQL injection on line 34. Hardcoded secret line 61.
-     N+1 query in the loop. Grade: D. Here's the fix."</span>
+     N+1 query in the loop. Changes required. Fixes attached."</span>
 
 <span class="t-success">You: "Is this approach correct?"
 Kai: "No. It'll work until 500 concurrent users, then it won't.
@@ -2124,8 +2124,8 @@ Kai: "Yes. Want the benchmark proving it?"</span></div>
 
           <div class="grid-3" style="width: 100%">
             <div class="stat-box">
-              <div class="stat-num">&lt;5m</div>
-              <div class="stat-label">Fast-Track Requests</div>
+              <div class="stat-num">3</div>
+              <div class="stat-label">Platforms, One Source</div>
             </div>
             <div class="stat-box">
               <div class="stat-num">80%</div>
